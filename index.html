@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7fb">
+  <meta name="description" content="2028考研 0854电子信息择校查询与 AI 择校助手">
+  <title>研选 · 2028考研择校</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./compare-store.js" defer></script>
+  <script src="./site-nav.js" defer></script>
+  <script src="./data/all-data.js" defer></script>
+<script src="./score-model.js" defer></script>
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="./" aria-label="研选首页">
+      <span class="brand-mark">研</span>
+      <span>研选<span class="brand-subtitle">POSTGRADUATE SELECTOR</span></span>
+    </a>
+    <nav class="site-nav" aria-label="主导航">
+      <a class="nav-link is-active" href="./index.html" aria-current="page">择校查询</a>
+      <a class="nav-link" href="./advisor.html">AI 择校助手</a>
+      <a class="nav-link" href="./compare.html">院校对比<span id="compare-count" class="nav-badge" hidden>0</span></a>
+      <a class="nav-link" href="./plan.html">备考计划</a>
+    </nav>
+  </header>
+
+  <main class="page-shell">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">2028 考研 · 0854 电子信息</p>
+        <h1>找到适合你的<br><span>考研目标院校</span></h1>
+        <p class="hero-description">按地区、院校层次、考试科目和参考分数筛选，逐项比较院校与专业信息；不确定目标时，可以交给 AI 择校助手。</p>
+      </div>
+      <div class="hero-aside" aria-label="数据集范围">
+        <span class="hero-aside-label">当前数据集</span>
+        <strong>电子信息 · 0854</strong>
+        <span>参考 2025 / 2026 届数据，报考以官方简章为准</span>
+      </div>
+    </section>
+
+    <section class="metrics" aria-label="数据概览">
+      <article class="metric-card">
+        <span class="metric-label">院校专业条目</span>
+        <strong id="metric-rows">—</strong>
+        <span class="metric-hint">当前数据集记录数</span>
+      </article>
+      <article class="metric-card">
+        <span class="metric-label">覆盖院校</span>
+        <strong id="metric-schools">—</strong>
+        <span class="metric-hint">按院校名称去重</span>
+      </article>
+      <article class="metric-card">
+        <span class="metric-label">覆盖地区</span>
+        <strong id="metric-provinces">—</strong>
+        <span class="metric-hint">数据中有记录的省份</span>
+      </article>
+      <article class="metric-card metric-card-accent">
+        <span class="metric-label">符合当前条件</span>
+        <strong id="metric-matches">—</strong>
+        <span class="metric-hint">筛选结果条目数</span>
+      </article>
+    </section>
+
+    <section class="search-panel" aria-labelledby="search-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">DISCOVER</p>
+          <h2 id="search-title">筛选院校</h2>
+        </div>
+        <button id="reset-filters" class="button button-quiet" type="button">清空条件</button>
+      </div>
+
+      <div class="filter-grid">
+        <label class="filter-field filter-search">
+          <span>关键词</span>
+          <input id="search-input" type="search" placeholder="学校、学院、方向或专业代码" autocomplete="off">
+        </label>
+        <label class="filter-field">
+          <span>省份</span>
+          <select id="province-filter">
+            <option value="">全部省份</option>
+          </select>
+        </label>
+        <label class="filter-field">
+          <span>院校层次</span>
+          <select id="level-filter">
+            <option value="">全部层次</option>
+            <option value="985">985</option>
+            <option value="211">211</option>
+            <option value="双一流">双一流</option>
+            <option value="双非">双非</option>
+          </select>
+        </label>
+        <label class="filter-field">
+          <span>数学科目</span>
+          <select id="math-filter">
+            <option value="">全部科目</option>
+          </select>
+        </label>
+        <label class="filter-field">
+          <span>2026参考分数不低于</span>
+          <input id="min-score-filter" type="number" min="0" max="500" inputmode="numeric" placeholder="不限">
+        </label>
+        <label class="filter-field">
+          <span>排序方式</span>
+          <select id="sort-filter">
+            <option value="score-desc">参考分数：从高到低</option>
+            <option value="score-asc">参考分数：从低到高</option>
+            <option value="school-asc">院校名称：A-Z</option>
+          </select>
+        </label>
+      </div>
+      <p class="filter-note">分数仅用于查询参考；缺少分数的条目不会出现在设置了最低分数的结果中。</p>
+    </section>
+
+    <section class="results-section" aria-labelledby="results-title">
+      <div class="results-heading">
+        <div>
+          <p class="eyebrow">YOUR OPTIONS</p>
+          <h2 id="results-title">择校结果</h2>
+        </div>
+        <p id="results-summary" class="results-summary" aria-live="polite"></p>
+      </div>
+      <p id="load-status" class="load-status" role="status">正在读取本地数据…</p>
+      <div id="results-list" class="results-list"></div>
+      <nav id="pagination" class="pagination" aria-label="结果分页"></nav>
+    </section>
+
+    <aside class="data-disclaimer">
+      <span class="disclaimer-mark">i</span>
+      <p><strong>数据提示</strong>：本页数据来自项目内整理的数据集。不同学校、院系和年份的统计口径可能不同；择校和报考前，请以目标院校当年招生简章及官方公告为准。</p>
+    </aside>
+  </main>
+
+  <div id="compare-bar" class="compare-bar" hidden>
+    <span id="compare-bar-text">已选 0 所</span>
+    <a class="button button-primary button-small" href="./compare.html">去对比</a>
+  </div>
+
+  <footer class="site-footer">
+    <span>研选 · 2028考研择校</span>
+    <span>网页端 · 数据仅供参考</span>
+  </footer>
+</body>
+</html>

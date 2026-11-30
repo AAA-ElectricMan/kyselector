@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: kyselector
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python server.py
+    envVars:
+      - key: DEEPSEEK_API_KEY
+        sync: false
+      - key: AI_HOURLY_LIMIT
+        value: "30"

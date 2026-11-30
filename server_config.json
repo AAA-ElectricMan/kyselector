@@ -1,0 +1,6 @@
+{
+    "_说明":  "把 DeepSeek API Key 填到下面的 deepseek_api_key 里并保存。此文件只由 server.py 在服务端读取，不会发送给浏览器，页面也看不到 Key。",
+    "deepseek_api_key":  "",
+    "model":  "deepseek-chat",
+    "api_url":  "https://api.deepseek.com/chat/completions"
+}

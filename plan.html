@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7fb">
+  <meta name="description" content="2028 考研倒计时与阶段复习建议">
+  <title>备考计划 · 研选</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./compare-store.js" defer></script>
+  <script src="./site-nav.js" defer></script>
+  <script src="./plan.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="./index.html" aria-label="研选首页">
+      <span class="brand-mark">研</span>
+      <span>研选<span class="brand-subtitle">POSTGRADUATE SELECTOR</span></span>
+    </a>
+    <nav class="site-nav" aria-label="主导航">
+      <a class="nav-link" href="./index.html">择校查询</a>
+      <a class="nav-link" href="./advisor.html">AI 择校助手</a>
+      <a class="nav-link" href="./compare.html">院校对比<span id="compare-count" class="nav-badge" hidden>0</span></a>
+      <a class="nav-link is-active" href="./plan.html" aria-current="page">备考计划</a>
+    </nav>
+  </header>
+
+  <main class="page-shell">
+    <section class="plan-hero">
+      <div class="plan-hero-main">
+        <p class="eyebrow">COUNTDOWN · 2028 考研</p>
+        <h1><span id="countdown-days">—</span><span class="plan-days-unit">天后初试</span></h1>
+        <p id="exam-line" class="plan-exam-line">正在计算…</p>
+        <p class="plan-stage-line"><span id="stage-chip" class="stage-chip">—</span></p>
+      </div>
+      <div class="plan-clock" aria-label="剩余时间">
+        <div><strong id="countdown-weeks">—</strong><span>周</span></div>
+        <div><strong id="countdown-hours">—</strong><span>小时</span></div>
+        <div><strong id="countdown-minutes">—</strong><span>分钟</span></div>
+      </div>
+    </section>
+
+    <section class="plan-settings">
+      <label class="filter-field">
+        <span>初试日期（可修改）</span>
+        <input id="exam-date" type="date">
+      </label>
+      <label class="filter-field">
+        <span>每天可学习（小时）</span>
+        <input id="daily-hours" type="number" min="1" max="16" step="0.5" value="6">
+      </label>
+      <label class="filter-field">
+        <span>数学科目</span>
+        <select id="math-subject">
+          <option value="数二">数二</option>
+          <option value="数一">数一</option>
+        </select>
+      </label>
+      <p class="field-hint">默认按 2028 届初试（2027 年 12 月下旬）估算；若你按 2028 年 12 月考试，把日期改成 2028-12-23 即可。</p>
+    </section>
+
+    <div class="plan-grid">
+      <article class="plan-card" id="stage-card" aria-live="polite"></article>
+      <article class="plan-card" id="alloc-card"></article>
+    </div>
+
+    <article class="plan-card" id="milestone-card"></article>
+    <article class="plan-card" id="tip-card"></article>
+
+    <aside class="data-disclaimer">
+      <span class="disclaimer-mark">i</span>
+      <p><strong>说明</strong>：倒计时与阶段建议按日期推算，不替代你的实际进度。若某科落后，优先补数学与专业课；择校目标可结合「AI 择校助手」后再定。</p>
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <span>研选 · 2028 考研择校</span>
+    <span>网页端 · 数据仅供参考</span>
+  </footer>
+</body>
+</html>

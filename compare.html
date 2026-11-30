@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7fb">
+  <meta name="description" content="0854 电子信息院校横向对比：参考分数、招生计划、考试科目与地区">
+  <title>院校对比 · 研选</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./compare-store.js" defer></script>
+  <script src="./site-nav.js" defer></script>
+  <script src="./compare.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="./index.html" aria-label="研选首页">
+      <span class="brand-mark">研</span>
+      <span>研选<span class="brand-subtitle">POSTGRADUATE SELECTOR</span></span>
+    </a>
+    <nav class="site-nav" aria-label="主导航">
+      <a class="nav-link" href="./index.html">择校查询</a>
+      <a class="nav-link" href="./advisor.html">AI 择校助手</a>
+      <a class="nav-link is-active" href="./compare.html" aria-current="page">院校对比<span id="compare-count" class="nav-badge" hidden>0</span></a>
+      <a class="nav-link" href="./plan.html">备考计划</a>
+    </nav>
+  </header>
+
+  <main class="page-shell">
+    <section class="advisor-hero compare-hero">
+      <p class="eyebrow">COMPARE · 2028 考研</p>
+      <h1>把候选院校放在一起看</h1>
+      <p class="advisor-hero-text">最多选 4 所，横向对比参考分数、涨跌、招生计划、数学科目和地区。在择校查询或 AI 建议里点「加入对比」即可加入。</p>
+    </section>
+
+    <section class="compare-section">
+      <div class="results-heading">
+        <div>
+          <p class="eyebrow">YOUR SHORTLIST</p>
+          <h2>对比清单</h2>
+        </div>
+        <div class="compare-actions">
+          <a class="button button-quiet" href="./index.html">继续添加</a>
+          <button id="compare-clear" class="button button-quiet" type="button">清空</button>
+        </div>
+      </div>
+      <p id="compare-status" class="load-status" hidden></p>
+      <div id="compare-empty" class="empty-state" hidden>
+        还没有加入任何院校。先到「择校查询」筛选，或让 AI 助手给出推荐，再点「加入对比」。
+      </div>
+      <div id="compare-table-wrap" class="compare-table-wrap" hidden></div>
+    </section>
+
+    <aside class="data-disclaimer">
+      <span class="disclaimer-mark">i</span>
+      <p><strong>对比提示</strong>：分数为 2025 / 2026 届参考数据，2028 届考试科目与分数线都可能调整；招生计划人数为 2026 年数据，请以目标院校当年招生简章为准。</p>
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <span>研选 · 2028 考研择校</span>
+    <span>网页端 · 数据仅供参考</span>
+  </footer>
+</body>
+</html>

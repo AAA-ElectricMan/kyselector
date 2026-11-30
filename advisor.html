@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7fb">
+  <meta name="description" content="AI 择校助手：结合学业基础、复习进度与城市偏好，给出冲稳保三个 0854 电子信息推荐">
+  <title>AI 择校助手 · 研选</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./compare-store.js" defer></script>
+  <script src="./site-nav.js" defer></script>
+  <script src="./data/all-data.js" defer></script>
+<script src="./score-model.js" defer></script>
+  <script src="./advisor.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="./index.html" aria-label="研选首页">
+      <span class="brand-mark">研</span>
+      <span>研选<span class="brand-subtitle">POSTGRADUATE SELECTOR</span></span>
+    </a>
+    <nav class="site-nav" aria-label="主导航">
+      <a class="nav-link" href="./index.html">择校查询</a>
+      <a class="nav-link is-active" href="./advisor.html" aria-current="page">AI 择校助手</a>
+      <a class="nav-link" href="./compare.html">院校对比<span id="compare-count" class="nav-badge" hidden>0</span></a>
+      <a class="nav-link" href="./plan.html">备考计划</a>
+    </nav>
+  </header>
+
+  <main class="page-shell">
+    <section class="advisor-hero">
+      <p class="eyebrow">AI ADVISOR · 2028 考研</p>
+      <h1>把复习情况告诉 AI，<br><span>得到冲、稳、保三个目标</span></h1>
+      <p class="advisor-hero-text">填写英语水平、数学与专业课成绩、复习进度和城市偏好，助手先从本地数据集中筛出候选院校，再由 DeepSeek 综合判断，给出 3 个可执行的目标。</p>
+    </section>
+
+    <div class="advisor-layout">
+      <form id="advisor-form" class="advisor-form" novalidate>
+        <section class="form-block">
+          <div class="form-block-heading">
+            <span class="form-index">01</span>
+            <div>
+              <h2>升学目标</h2>
+              <p>决定推荐时要匹配的地域与院校层次</p>
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <label class="filter-field">
+              <span>目标方向</span>
+              <select id="target-code">
+                <option value="">不限方向</option>
+                <option value="085400">085400 电子信息（大类）</option>
+                <option value="085401">085401 新一代电子信息技术</option>
+                <option value="085402">085402 通信工程</option>
+                <option value="085403">085403 集成电路工程</option>
+                <option value="085404">085404 计算机技术</option>
+                <option value="085405">085405 软件工程</option>
+                <option value="085406">085406 控制工程</option>
+                <option value="085407">085407 仪器仪表工程</option>
+                <option value="085408">085408 光电信息工程</option>
+                <option value="085409">085409 生物医学工程</option>
+                <option value="085410">085410 人工智能</option>
+                <option value="085411">085411 大数据技术与工程</option>
+                <option value="085412">085412 网络与信息安全</option>
+              </select>
+            </label>
+
+            <label class="filter-field">
+              <span>期望城市 / 省份</span>
+              <input id="target-city" type="text" placeholder="如：杭州、南京、四川（可填多个）" autocomplete="off">
+            </label>
+
+            <label class="filter-field">
+              <span>读研目标</span>
+              <select id="goal">
+                <option value="">未确定</option>
+                <option value="employment">优先就业</option>
+                <option value="phd">计划读博</option>
+                <option value="safe">求稳上岸</option>
+                <option value="brand">优先名校</option>
+              </select>
+            </label>
+          </div>
+
+          <fieldset class="choice-field">
+            <legend>院校层次偏好</legend>
+            <div class="choice-row">
+              <label class="choice"><input type="checkbox" name="levels" value="985"><span>985</span></label>
+              <label class="choice"><input type="checkbox" name="levels" value="211"><span>211</span></label>
+              <label class="choice"><input type="checkbox" name="levels" value="双一流"><span>双一流</span></label>
+              <label class="choice"><input type="checkbox" name="levels" value="双非"><span>双非也可</span></label>
+            </div>
+            <p class="field-hint">不勾选表示不限层次；勾选多个表示这些层次都可以接受。</p>
+          </fieldset>
+        </section>
+
+        <section class="form-block">
+          <div class="form-block-heading">
+            <span class="form-index">02</span>
+            <div>
+              <h2>学业基础</h2>
+              <p>英语等级与核心课程成绩会直接影响判断</p>
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <label class="filter-field">
+              <span>英语四级成绩</span>
+              <input id="cet4" type="number" min="0" max="710" inputmode="numeric" placeholder="未考或未过填 0">
+            </label>
+            <label class="filter-field">
+              <span>英语六级成绩</span>
+              <input id="cet6" type="number" min="0" max="710" inputmode="numeric" placeholder="未考或未过填 0">
+            </label>
+            <label class="filter-field">
+              <span>高等数学成绩</span>
+              <input id="math-score" type="number" min="0" max="100" inputmode="decimal" placeholder="百分制，如 82">
+            </label>
+            <label class="filter-field">
+              <span>线性代数成绩</span>
+              <input id="linear-score" type="number" min="0" max="100" inputmode="decimal" placeholder="百分制，如 78">
+            </label>
+            <label class="filter-field">
+              <span>专业课成绩</span>
+              <input id="major-score" type="number" min="0" max="100" inputmode="decimal" placeholder="如 85">
+            </label>
+            <div class="filter-field gpa-field">
+              <span>平均绩点</span>
+              <div class="inline-inputs">
+                <input id="gpa" type="number" min="0" max="5" step="0.01" inputmode="decimal" placeholder="如 3.42">
+                <select id="gpa-scale" aria-label="绩点制">
+                  <option value="4">4 分制</option>
+                  <option value="5">5 分制</option>
+                </select>
+              </div>
+            </div>
+            <label class="filter-field">
+              <span>本科院校（选填）</span>
+              <input id="undergrad-school" type="text" placeholder="用于判断跨考幅度" autocomplete="off">
+            </label>
+            <label class="filter-field">
+              <span>本科专业（选填）</span>
+              <input id="undergrad-major" type="text" placeholder="如 电子信息工程" autocomplete="off">
+            </label>
+          </div>
+        </section>
+
+        <section class="form-block">
+          <div class="form-block-heading">
+            <span class="form-index">03</span>
+            <div>
+              <h2>复习状态</h2>
+              <p>按当前各科实际进度拉动滑杆</p>
+            </div>
+          </div>
+
+          <div class="range-grid">
+            <label class="range-field">
+              <span>数学进度 <output id="progress-math-value" for="progress-math">30%</output></span>
+              <input id="progress-math" type="range" min="0" max="100" step="5" value="30">
+            </label>
+            <label class="range-field">
+              <span>英语进度 <output id="progress-english-value" for="progress-english">30%</output></span>
+              <input id="progress-english" type="range" min="0" max="100" step="5" value="30">
+            </label>
+            <label class="range-field">
+              <span>政治进度 <output id="progress-politics-value" for="progress-politics">10%</output></span>
+              <input id="progress-politics" type="range" min="0" max="100" step="5" value="10">
+            </label>
+            <label class="range-field">
+              <span>专业课进度 <output id="progress-major-value" for="progress-major">25%</output></span>
+              <input id="progress-major" type="range" min="0" max="100" step="5" value="25">
+            </label>
+          </div>
+
+          <div class="form-grid form-grid-tight">
+            <label class="filter-field">
+              <span>每天有效学习时长（小时）</span>
+              <input id="daily-hours" type="number" min="0" max="16" step="0.5" inputmode="decimal" placeholder="如 6">
+            </label>
+            <label class="filter-field">
+              <span>自估总分（选填）</span>
+              <input id="predicted-score" type="number" min="200" max="500" inputmode="numeric" placeholder="填了就以你的估分为准">
+            </label>
+          </div>
+
+          <label class="filter-field notes-field">
+            <span>补充说明（选填）</span>
+            <textarea id="notes" rows="3" placeholder="如：数学基础较弱、不想考数一、接受非全日制、家在广东希望留在省内……"></textarea>
+          </label>
+        </section>
+
+        <div class="form-actions">
+          <button id="advisor-submit" class="button button-primary" type="submit">生成择校建议</button>
+          <button id="advisor-reset" class="button button-quiet" type="button">重置表单</button>
+          <p id="form-error" class="form-error" role="alert" hidden></p>
+        </div>
+      </form>
+
+      <aside class="advisor-side">
+        <section class="side-card">
+          <h2>AI 设置</h2>
+          <p class="side-text">两种方式任选：运行 <code>server.py</code>（Key 留在服务端，最安全）；或在这里填入自己的 Key，由浏览器直接请求 DeepSeek。</p>
+          <label class="filter-field">
+            <span>DeepSeek API Key（可选）</span>
+            <input id="api-key-input" type="password" placeholder="sk-..." autocomplete="off">
+          </label>
+          <div class="side-actions">
+            <button id="api-key-save" class="button button-primary button-small" type="button">保存到本机</button>
+            <button id="api-key-clear" class="button button-quiet button-small" type="button">清除</button>
+          </div>
+          <p class="side-status"><span id="api-mode" class="mode-chip">检测中…</span></p>
+          <p class="side-hint">Key 只保存在本机浏览器（localStorage），只用于直接请求 DeepSeek，不会上传到任何服务器。公开部署时不要把 Key 写进代码。</p>
+        </section>
+
+        <section class="side-card">
+          <h2>推荐逻辑</h2>
+          <ol class="side-steps">
+            <li>按城市、层次、方向筛出候选院校</li>
+            <li>结合你的成绩与复习进度估算参考分</li>
+            <li>AI 从候选中选出冲 / 稳 / 保（3 所不同院校）</li>
+            <li>输出推荐理由、风险与下一步动作</li>
+          </ol>
+        </section>
+
+        <section class="side-card side-card-note">
+          <h2>数据边界</h2>
+          <p class="side-text">数据集为 2025 / 2026 届参考数据，你参加的是 2028 届考试。分数线、招生人数和专业目录都可能变化，推荐结果只用于缩小范围，最终以目标院校当年招生简章为准。</p>
+        </section>
+      </aside>
+    </div>
+
+    <section id="advisor-results" class="advisor-results" hidden aria-live="polite">
+      <div class="results-heading">
+        <div>
+          <p class="eyebrow">RECOMMENDATION</p>
+          <h2>择校建议</h2>
+        </div>
+        <span id="result-mode" class="mode-chip">—</span>
+      </div>
+
+      <div id="advisor-loading" class="advisor-loading" hidden>
+        <span class="spinner" aria-hidden="true"></span>
+        <div>
+          <strong>正在综合你的情况</strong>
+          <p>请稍候，通常需要 10–30 秒。</p>
+        </div>
+      </div>
+
+      <div id="advisor-output" hidden>
+        <div id="advisor-summary" class="advice-summary"></div>
+        <div id="advisor-cards" class="advice-grid"></div>
+        <div id="advisor-overall" class="advice-overall"></div>
+      </div>
+    </section>
+
+    <aside class="data-disclaimer">
+      <span class="disclaimer-mark">i</span>
+      <p><strong>使用提示</strong>：AI 只在本地候选数据范围内推荐，但语言模型仍可能误读数据。请打开「择校查询」核对院校代码、院系与参考分数，再决定报考目标。</p>
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <span>研选 · 2028 考研择校</span>
+    <span>网页端 · 数据仅供参考</span>
+  </footer>
+</body>
+</html>
