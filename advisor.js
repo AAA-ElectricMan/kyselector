@@ -35,6 +35,43 @@
     return Number.isFinite(value) ? `${formatScore(value)}${isEstimated(row) ? "（模型估计）" : ""}` : "暂无";
   }
 
+  // 上岸概率：把参考分视为「以模型预测为中心、σ = 交叉验证 RMSE 的正态分布」，
+  // 概率 = P(真实参考分 ≤ 你的估分)。冲/稳/保因此直接对应概率高低，
+  // 不再使用拍脑袋的固定分差（V1 的 8/36 分差与模型误差 28 分并不匹配）。
+  function modelRmse() {
+    const metrics = window.KYScoreModel && window.KYScoreModel.metrics;
+    const value = metrics && Number(metrics.rmse);
+    return Number.isFinite(value) && value > 5 ? value : 34;
+  }
+
+  function modelMae() {
+    const metrics = window.KYScoreModel && window.KYScoreModel.metrics;
+    const value = metrics && Number(metrics.mae);
+    return Number.isFinite(value) ? value : 30;
+  }
+
+  function normalCdf(z) {
+    const t = 1 / (1 + 0.2316419 * Math.abs(z));
+    const tail =
+      0.3989422804 *
+      Math.exp((-z * z) / 2) *
+      t *
+      (0.319381530 + t * (-0.356563782 + t * (1.781477937 + t * (-1.821255978 + t * 1.330274429))));
+    return z > 0 ? 1 - tail : tail;
+  }
+
+  function reachProbability(row, estimate) {
+    const score = modelScore(row);
+    if (!Number.isFinite(score) || !Number.isFinite(estimate)) return null;
+    return clamp(normalCdf((estimate - score) / modelRmse()), 0.02, 0.98);
+  }
+
+  function probabilityText(probability) {
+    if (!Number.isFinite(probability)) return "";
+    const pct = clamp(Math.round((probability * 100) / 5) * 5, 2, 98);
+    return `${pct}%`;
+  }
+
   const el = {
     form: document.querySelector("#advisor-form"),
     submit: document.querySelector("#advisor-submit"),
@@ -341,15 +378,17 @@
       return true;
     };
 
-    // 按“与估算分的差距”分档抽取，保证冲、稳、保三个区间都有候选
+    // 按“与估算分的差距”分档抽取，保证冲、稳、保三个区间都有候选。
+    // 边界用模型误差 σ 缩放：模型更准时自动收紧，误差大时自动放宽。
+    const sd = modelRmse();
     const buckets = [
-      [20, 45],
-      [0, 20],
-      [-20, 0],
-      [-45, -20],
-      [-80, -45],
-      [45, Infinity],
-      [-Infinity, -80],
+      [0.6 * sd, 1.4 * sd],
+      [0, 0.6 * sd],
+      [-0.6 * sd, 0],
+      [-1.4 * sd, -0.6 * sd],
+      [-2.5 * sd, -1.4 * sd],
+      [1.4 * sd, Infinity],
+      [-Infinity, -2.5 * sd],
     ];
     for (const [min, max] of buckets) {
       let taken = 0;
@@ -411,7 +450,7 @@
 
   /* ---------------- AI 调用 ---------------- */
 
-  function toCandidatePayload(rows) {
+  function toCandidatePayload(rows, estimate) {
     return rows.map((row, index) => ({
       id: index,
       school: row.school,
@@ -426,6 +465,9 @@
       plan2026: row.plan26,
       math: row.math,
       exam4: row.exam4,
+      programType: row.programType || "全日制",
+      scoreType: row.scoreType || "未标注",
+      probability: probabilityText(reachProbability(row, estimate)),
     }));
   }
 
@@ -440,7 +482,9 @@
 5. 理由要具体到考生的数据，不要写「该校实力强」这类空话；复习建议要能直接执行。
 6. 三条推荐必须来自不同的学校，不要推荐同一所学校的不同方向。
 7. 每条推荐必须带候选数据里的 id（整数），不得修改或编造 id；school / college / code / direction 也要原样回填对应候选的值。
-8. 只输出 JSON，不要输出 Markdown 代码块或额外解释。
+8. probability 由前端按模型误差做了概率校准，必须把候选里对应记录的 probability 原样回填，不得自行估算或改写。
+9. 候选的 programType 不是「全日制」或 scoreType 是「国家线」时，要在风险里提醒该分数不是全日制常规复试线。
+10. 只输出 JSON，不要输出 Markdown 代码块或额外解释。
 
 输出结构：
 {
@@ -454,7 +498,7 @@
       "college": "院系（必须来自候选）",
       "code": "专业代码",
       "direction": "方向",
-      "probability": "如 35%-50%",
+      "probability": "原样回填候选里的 probability，如 55%",
       "reasons": ["3 条具体理由"],
       "risks": ["2 条具体风险"],
       "preparation": ["3 条下一步动作"]
@@ -501,7 +545,7 @@
         body: JSON.stringify({
           messages: [
             { role: "system", content: SYSTEM_PROMPT },
-            { role: "user", content: buildUserPrompt(profile, toCandidatePayload(pool), estimate) },
+            { role: "user", content: buildUserPrompt(profile, toCandidatePayload(pool, estimate), estimate) },
           ],
         }),
         signal: controller.signal,
@@ -547,10 +591,10 @@
           model: DIRECT_MODEL,
           messages: [
             { role: "system", content: SYSTEM_PROMPT },
-            { role: "user", content: buildUserPrompt(profile, toCandidatePayload(pool), estimate) },
+            { role: "user", content: buildUserPrompt(profile, toCandidatePayload(pool, estimate), estimate) },
           ],
           temperature: 0.4,
-          max_tokens: 2000,
+          max_tokens: 3000,
           response_format: { type: "json_object" },
         }),
         signal: controller.signal,
@@ -635,7 +679,7 @@
 
     const reasons = [
       isEstimated(row)
-        ? `官网未公布 2026 参考分，模型按院校层次、地区与招生规模估计约 ${modelScore(row)} 分（5 折交叉验证平均绝对误差约 28 分），${gapText}。`
+        ? `官网未公布 2026 参考分，模型按院校层次、地区、招生规模与 2025 年分数估计约 ${modelScore(row)} 分（按院校分组 5 折验证，平均绝对误差约 ${Math.round(modelMae())} 分），${gapText}。`
         : `2026 届参考分数 ${formatScore(row.score26)}，${gapText}。`,
     ];
     if (profile.preferences.cities.length && cityMatched) {
@@ -678,7 +722,7 @@
       college: row.college || "",
       code: row.code || "",
       direction: row.direction || "",
-      probability: "",
+      probability: probabilityText(reachProbability(row, estimate)),
       reasons,
       risks,
       preparation,
@@ -688,10 +732,11 @@
 
   function localRecommend(profile, pool, estimate) {
     const used = new Set();
+    const sd = modelRmse();
     const bands = [
-      { category: "冲", band: [8, 36], fallback: [4, 60] },
-      { category: "稳", band: [-18, 8], fallback: [-30, 12] },
-      { category: "保", band: [-55, -18], fallback: [-90, -12] },
+      { category: "冲", band: [0.3 * sd, 1.2 * sd], fallback: [0.1 * sd, 2.0 * sd] },
+      { category: "稳", band: [-0.7 * sd, 0.3 * sd], fallback: [-1.0 * sd, 0.5 * sd] },
+      { category: "保", band: [-2.2 * sd, -0.7 * sd], fallback: [-3.0 * sd, -0.4 * sd] },
     ];
 
     const recommendations = [];
@@ -767,7 +812,9 @@
         college: row?.college || String(item?.college || ""),
         code: row?.code || String(item?.code || ""),
         direction: row?.direction || String(item?.direction || ""),
-        probability: typeof item?.probability === "string" ? item.probability : "",
+        probability:
+          probabilityText(reachProbability(row, estimate)) ||
+          (typeof item?.probability === "string" ? item.probability : ""),
         reasons: asList(item?.reasons),
         risks: asList(item?.risks),
         preparation: asList(item?.preparation),

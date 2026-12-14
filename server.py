@@ -26,6 +26,9 @@ DEFAULT_ENDPOINT = "https://api.deepseek.com/chat/completions"
 DEFAULT_MODEL = "deepseek-chat"
 MAX_BODY = 256 * 1024
 BLOCKED_FILES = {"server_config.json", "server.py", ".env"}
+# 只有显式设置 TRUST_PROXY=1（部署在反向代理后面）时才信任 X-Forwarded-For，
+# 否则任何人都能通过伪造该请求头绕过限流。
+TRUST_PROXY = os.environ.get("TRUST_PROXY", "").strip().lower() in {"1", "true", "yes"}
 
 RATE_WINDOW_SECONDS = 3600
 try:
@@ -87,15 +90,20 @@ class AppHandler(SimpleHTTPRequestHandler):
         self.wfile.write(body)
 
     def _client_ip(self):
-        forwarded = self.headers.get("X-Forwarded-For", "")
+        forwarded = self.headers.get("X-Forwarded-For", "") if TRUST_PROXY else ""
         if forwarded:
             return forwarded.split(",")[0].strip() or self.client_address[0]
         return self.client_address[0]
 
     def _blocked(self):
         path = self.path.split("?", 1)[0]
-        name = Path(path).name
-        return name in BLOCKED_FILES or (name.startswith(".") and name != "")
+        # 逐段检查：/server.py 与 /.git/config 都要拦住，不能只看最后一段
+        for part in path.split("/"):
+            if not part or part == ".":
+                continue
+            if part in BLOCKED_FILES or part.startswith("."):
+                return True
+        return False
 
     def do_GET(self):
         if self.path.split("?", 1)[0] == "/api/health":
@@ -150,7 +158,7 @@ class AppHandler(SimpleHTTPRequestHandler):
             "model": settings["model"],
             "messages": messages[-4:],
             "temperature": 0.4,
-            "max_tokens": 2000,
+            "max_tokens": 3000,
             "response_format": {"type": "json_object"},
             "stream": False,
         }
@@ -165,25 +173,36 @@ class AppHandler(SimpleHTTPRequestHandler):
             method="POST",
         )
 
-        try:
-            with urllib.request.urlopen(request, timeout=95) as response:
-                status = response.status
-                body = response.read()
-        except urllib.error.HTTPError as exc:
-            status = exc.code
-            body = exc.read()
-        except urllib.error.URLError as exc:
-            self._send_json(502, {"error": {"message": f"无法连接 DeepSeek：{exc.reason}"}})
+        result = self._forward(request)
+        if result is None:
             return
-        except TimeoutError:
-            self._send_json(504, {"error": {"message": "DeepSeek 响应超时，请稍后重试。"}})
-            return
+        status, body = result
 
         self.send_response(status)
         self.send_header("Content-Type", "application/json; charset=utf-8")
         self.send_header("Content-Length", str(len(body)))
         self.end_headers()
         self.wfile.write(body)
+
+    def _forward(self, request, attempts=2):
+        """转发到 DeepSeek；网络类错误自动重试一次（HTTP 错误不重试，避免重复计费/无效请求）。"""
+        last_error = None
+        for index in range(attempts):
+            try:
+                with urllib.request.urlopen(request, timeout=95) as response:
+                    return response.status, response.read()
+            except urllib.error.HTTPError as exc:
+                return exc.code, exc.read()
+            except (urllib.error.URLError, TimeoutError) as exc:
+                last_error = exc
+                if index + 1 < attempts:
+                    time.sleep(0.4)
+        if isinstance(last_error, TimeoutError):
+            self._send_json(504, {"error": {"message": "DeepSeek 响应超时，已自动重试一次，仍失败，请稍后再试。"}})
+        else:
+            reason = getattr(last_error, "reason", None) or "网络异常"
+            self._send_json(502, {"error": {"message": f"无法连接 DeepSeek：{reason}（已自动重试一次）"}})
+        return None
 
 
 def main():

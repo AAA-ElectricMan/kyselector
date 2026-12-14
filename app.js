@@ -149,8 +149,16 @@ function createSchoolCard(row) {
   identity.append(makeElement("p", "school-meta", subtitle || "院系与方向信息待补充"));
   heading.append(identity);
 
-  const badge = makeElement("span", `badge badge-level-${text(row.level, "未知")}`, text(row.level, "层次未知"));
-  heading.append(badge);
+  const badges = makeElement("div", "school-badges");
+  badges.append(makeElement("span", `badge badge-level-${text(row.level, "未知")}`, text(row.level, "层次未知")));
+  // 招生口径与分数口径必须露在卡片上：非全/专项/异地校区的分数不能当全日制复试线用
+  if (row.programType && row.programType !== "全日制") {
+    badges.append(makeElement("span", "badge badge-program", row.programType));
+  }
+  if (row.scoreType === "国家线") {
+    badges.append(makeElement("span", "badge badge-national", "国家线"));
+  }
+  heading.append(badges);
   card.append(heading);
 
   const facts = makeElement("div", "school-facts");
@@ -170,6 +178,8 @@ function createSchoolCard(row) {
   disclosure.append(makeElement("summary", "", "查看详细信息与数据来源"));
   const details = makeElement("div", "detail-content");
   appendDetailLine(details, "地区", [row.province, row.city].filter(Boolean).join(" · "));
+  appendDetailLine(details, "招生口径", row.programType);
+  appendDetailLine(details, "分数口径", row.scoreType);
   appendDetailLine(details, "专业课", row.exam4);
   appendDetailLine(details, "考试科目", row.exams ? Object.entries(row.exams).map(([name, value]) => `${name} ${value}`).filter((item) => item.trim()).join("；") : "");
   appendDetailLine(details, "数据来源类型", row.source);

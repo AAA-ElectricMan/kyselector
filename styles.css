@@ -384,6 +384,24 @@ select {
   font-weight: 700;
 }
 
+.school-badges {
+  display: flex;
+  flex: 0 0 auto;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 5px;
+}
+
+.badge-program {
+  background: #fff3e0;
+  color: #9a5b00;
+}
+
+.badge-national {
+  background: #eef1f6;
+  color: #59637a;
+}
+
 .badge-level-双非 {
   background: #f1f3f7;
   color: #69748a;
@@ -1910,5 +1928,4 @@ select {
     order: -1;
   }
 }
-
 
