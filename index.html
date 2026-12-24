@@ -3,146 +3,311 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f5f7fb">
-  <meta name="description" content="2028考研 0854电子信息择校查询与 AI 择校助手">
-  <title>研选 · 2028考研择校</title>
-  <link rel="stylesheet" href="./styles.css">
-  <script src="./compare-store.js" defer></script>
-  <script src="./site-nav.js" defer></script>
-  <script src="./data/all-data.js" defer></script>
-<script src="./score-model.js" defer></script>
-  <script src="./app.js" defer></script>
+  <title>研选 · 0854 电子信息考研择校决策</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="assets/styles.css">
 </head>
 <body>
-  <header class="site-header">
-    <a class="brand" href="./" aria-label="研选首页">
-      <span class="brand-mark">研</span>
-      <span>研选<span class="brand-subtitle">POSTGRADUATE SELECTOR</span></span>
-    </a>
-    <nav class="site-nav" aria-label="主导航">
-      <a class="nav-link is-active" href="./index.html" aria-current="page">择校查询</a>
-      <a class="nav-link" href="./advisor.html">AI 择校助手</a>
-      <a class="nav-link" href="./compare.html">院校对比<span id="compare-count" class="nav-badge" hidden>0</span></a>
-      <a class="nav-link" href="./plan.html">备考计划</a>
-    </nav>
-  </header>
-
-  <main class="page-shell">
-    <section class="hero">
-      <div class="hero-copy">
-        <p class="eyebrow">2028 考研 · 0854 电子信息</p>
-        <h1>找到适合你的<br><span>考研目标院校</span></h1>
-        <p class="hero-description">按地区、院校层次、考试科目和参考分数筛选，逐项比较院校与专业信息；不确定目标时，可以交给 AI 择校助手。</p>
-      </div>
-      <div class="hero-aside" aria-label="数据集范围">
-        <span class="hero-aside-label">当前数据集</span>
-        <strong>电子信息 · 0854</strong>
-        <span>参考 2025 / 2026 届数据，报考以官方简章为准</span>
-      </div>
-    </section>
-
-    <section class="metrics" aria-label="数据概览">
-      <article class="metric-card">
-        <span class="metric-label">院校专业条目</span>
-        <strong id="metric-rows">—</strong>
-        <span class="metric-hint">当前数据集记录数</span>
-      </article>
-      <article class="metric-card">
-        <span class="metric-label">覆盖院校</span>
-        <strong id="metric-schools">—</strong>
-        <span class="metric-hint">按院校名称去重</span>
-      </article>
-      <article class="metric-card">
-        <span class="metric-label">覆盖地区</span>
-        <strong id="metric-provinces">—</strong>
-        <span class="metric-hint">数据中有记录的省份</span>
-      </article>
-      <article class="metric-card metric-card-accent">
-        <span class="metric-label">符合当前条件</span>
-        <strong id="metric-matches">—</strong>
-        <span class="metric-hint">筛选结果条目数</span>
-      </article>
-    </section>
-
-    <section class="search-panel" aria-labelledby="search-title">
-      <div class="section-heading">
-        <div>
-          <p class="eyebrow">DISCOVER</p>
-          <h2 id="search-title">筛选院校</h2>
-        </div>
-        <button id="reset-filters" class="button button-quiet" type="button">清空条件</button>
-      </div>
-
-      <div class="filter-grid">
-        <label class="filter-field filter-search">
-          <span>关键词</span>
-          <input id="search-input" type="search" placeholder="学校、学院、方向或专业代码" autocomplete="off">
-        </label>
-        <label class="filter-field">
-          <span>省份</span>
-          <select id="province-filter">
-            <option value="">全部省份</option>
-          </select>
-        </label>
-        <label class="filter-field">
-          <span>院校层次</span>
-          <select id="level-filter">
-            <option value="">全部层次</option>
-            <option value="985">985</option>
-            <option value="211">211</option>
-            <option value="双一流">双一流</option>
-            <option value="双非">双非</option>
-          </select>
-        </label>
-        <label class="filter-field">
-          <span>数学科目</span>
-          <select id="math-filter">
-            <option value="">全部科目</option>
-          </select>
-        </label>
-        <label class="filter-field">
-          <span>2026参考分数不低于</span>
-          <input id="min-score-filter" type="number" min="0" max="500" inputmode="numeric" placeholder="不限">
-        </label>
-        <label class="filter-field">
-          <span>排序方式</span>
-          <select id="sort-filter">
-            <option value="score-desc">参考分数：从高到低</option>
-            <option value="score-asc">参考分数：从低到高</option>
-            <option value="school-asc">院校名称：A-Z</option>
-          </select>
-        </label>
-      </div>
-      <p class="filter-note">分数仅用于查询参考；缺少分数的条目不会出现在设置了最低分数的结果中。</p>
-    </section>
-
-    <section class="results-section" aria-labelledby="results-title">
-      <div class="results-heading">
-        <div>
-          <p class="eyebrow">YOUR OPTIONS</p>
-          <h2 id="results-title">择校结果</h2>
-        </div>
-        <p id="results-summary" class="results-summary" aria-live="polite"></p>
-      </div>
-      <p id="load-status" class="load-status" role="status">正在读取本地数据…</p>
-      <div id="results-list" class="results-list"></div>
-      <nav id="pagination" class="pagination" aria-label="结果分页"></nav>
-    </section>
-
-    <aside class="data-disclaimer">
-      <span class="disclaimer-mark">i</span>
-      <p><strong>数据提示</strong>：本页数据来自项目内整理的数据集。不同学校、院系和年份的统计口径可能不同；择校和报考前，请以目标院校当年招生简章及官方公告为准。</p>
-    </aside>
-  </main>
-
-  <div id="compare-bar" class="compare-bar" hidden>
-    <span id="compare-bar-text">已选 0 所</span>
-    <a class="button button-primary button-small" href="./compare.html">去对比</a>
+  <div class="aurora" aria-hidden="true">
+    <span class="glow g1"></span><span class="glow g2"></span><span class="glow g3"></span>
+    <span class="grid-bg"></span>
   </div>
 
-  <footer class="site-footer">
-    <span>研选 · 2028考研择校</span>
-    <span>网页端 · 数据仅供参考</span>
+  <header class="topbar">
+    <div class="hd">
+      <div class="logo"><span class="m">研</span><span>研选<small>0854 考研择校决策</small></span></div>
+      <nav class="tabs" id="nav-tabs" aria-label="主导航">
+        <button class="tab active" data-tab="decision" type="button">择校建议</button>
+        <button class="tab" data-tab="catalog" type="button">查询院校</button>
+        <button class="tab" data-tab="compare" type="button">院校对比<span id="compare-count" class="nav-badge" hidden>0</span></button>
+        <button class="tab" data-tab="plan" type="button">学习计划</button>
+      </nav>
+      <div class="spacer"></div>
+      <span id="nl-badge" class="badge local">本地解析</span>
+      <button id="api-btn" class="btn sm" type="button">API 设置</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- 择校建议 -->
+    <div class="tab-panel active" data-panel="decision">
+      <section class="hero glass">
+        <div class="hero-inner">
+          <div class="eyebrow"><span class="pulse"></span>0854 电子信息 · 考研择校决策系统</div>
+          <h1>研选<span class="dot-accent">.</span><br><em>填条件，直接给择校建议</em></h1>
+          <p class="hero-desc">偏好与画像 → 预估初试总分 → 从 981 条真实院校参考分中排出 <b>冲刺 / 稳妥 / 保底</b></p>
+          <div class="hero-stats">
+            <span><b>981</b> 条院校参考分</span>
+            <span><b>3</b> 个模型协同</span>
+            <span><b>0</b> 依赖 · 双击即用</span>
+          </div>
+        </div>
+      </section>
+
+      <form id="profile-form" class="panel glass form" novalidate>
+        <section class="block">
+          <div class="block-head"><span class="idx">01</span><div><h2>升学目标与偏好</h2><p>决定推荐时要匹配的地域、层次和方向</p></div></div>
+          <div class="grid">
+            <label class="field">目标方向 / 专业代码
+              <select id="target-code">
+                <option value="">不限方向</option>
+                <option value="085400">085400 电子信息（大类）</option>
+                <option value="085401">085401 新一代电子信息技术</option>
+                <option value="085402">085402 通信工程</option>
+                <option value="085403">085403 集成电路工程</option>
+                <option value="085404">085404 计算机技术</option>
+                <option value="085405">085405 软件工程</option>
+                <option value="085406">085406 控制工程</option>
+                <option value="085407">085407 仪器仪表工程</option>
+                <option value="085408">085408 光电信息工程</option>
+                <option value="085409">085409 生物医学工程</option>
+                <option value="085410">085410 人工智能</option>
+                <option value="085411">085411 大数据技术与工程</option>
+                <option value="085412">085412 网络与信息安全</option>
+              </select>
+            </label>
+            <label class="field">期望城市 / 省份
+              <input id="target-city" type="text" placeholder="如：杭州、南京、北京（可填多个）" autocomplete="off">
+            </label>
+            <label class="field">学习方式
+              <select id="study-mode">
+                <option value="">不限</option>
+                <option value="全日制">全日制</option>
+                <option value="非全日制">非全日制</option>
+              </select>
+            </label>
+            <label class="field">学位类型
+              <select id="degree-type">
+                <option value="">不限</option>
+                <option value="专业学位">专业学位</option>
+                <option value="学术学位">学术学位</option>
+              </select>
+            </label>
+            <label class="field">数学科目
+              <select id="math-subject">
+                <option value="">不限</option>
+                <option value="数一">数一</option>
+                <option value="数二">数二</option>
+                <option value="数三">数三</option>
+              </select>
+            </label>
+            <label class="field">读研目标
+              <select id="goal">
+                <option value="">未确定</option>
+                <option value="employment">优先就业</option>
+                <option value="phd">计划读博</option>
+                <option value="safe">求稳上岸</option>
+                <option value="brand">优先名校</option>
+              </select>
+            </label>
+            <label class="field">风险偏好
+              <select id="risk">
+                <option value="">均衡（默认）</option>
+                <option value="保守">保守</option>
+                <option value="进取">进取</option>
+              </select>
+            </label>
+          </div>
+          <fieldset class="choice-field">
+            <legend>院校层次偏好</legend>
+            <div class="checks">
+              <label class="choice"><input type="checkbox" name="levels" value="985"><span>985</span></label>
+              <label class="choice"><input type="checkbox" name="levels" value="211"><span>211</span></label>
+              <label class="choice"><input type="checkbox" name="levels" value="双一流"><span>双一流</span></label>
+              <label class="choice"><input type="checkbox" name="levels" value="双非"><span>双非也可</span></label>
+            </div>
+          </fieldset>
+        </section>
+
+        <section class="block">
+          <div class="block-head"><span class="idx">02</span><div><h2>学业基础</h2><p>成绩越完整，估分区间越贴合你</p></div></div>
+          <div class="grid">
+            <label class="field">平均绩点
+              <div class="inline">
+                <input id="gpa" type="number" step="0.01" min="0" max="5" placeholder="如 3.42">
+                <select id="gpa_scale" aria-label="绩点制"><option value="4">4 分制</option><option value="5">5 分制</option></select>
+              </div>
+            </label>
+            <label class="field">英语四级<input id="cet4" type="number" min="0" max="710" placeholder="未过填 0"></label>
+            <label class="field">英语六级<input id="cet6" type="number" min="0" max="710" placeholder="未过填 0"></label>
+            <label class="field">高等数学<input id="math_score" type="number" min="0" max="100" placeholder="百分制，如 82"></label>
+            <label class="field">线性代数<input id="linear_score" type="number" min="0" max="100" placeholder="百分制，如 78"></label>
+            <label class="field">专业课成绩<input id="major_score" type="number" min="0" max="100" placeholder="如 85"></label>
+            <label class="field">自估 / 模考总分<input id="mock_score" type="number" min="0" max="500" placeholder="填了就以你的估分为准"></label>
+          </div>
+        </section>
+
+        <section class="block">
+          <div class="block-head"><span class="idx">03</span><div><h2>复习状态</h2><p>按各科实际进度拉动；距初试天数由「学习计划」倒计时自动获取</p></div></div>
+          <div class="range-grid">
+            <label class="range-field"><span>数学进度 <output id="out-math">30%</output></span><input id="progress_math" type="range" min="0" max="100" step="5" value="30"></label>
+            <label class="range-field"><span>英语进度 <output id="out-english">30%</output></span><input id="progress_english" type="range" min="0" max="100" step="5" value="30"></label>
+            <label class="range-field"><span>政治进度 <output id="out-politics">10%</output></span><input id="progress_politics" type="range" min="0" max="100" step="5" value="10"></label>
+            <label class="range-field"><span>专业课进度 <output id="out-major">25%</output></span><input id="progress_major" type="range" min="0" max="100" step="5" value="25"></label>
+          </div>
+          <div class="grid tight">
+            <label class="field">每天有效学习时长（小时）<input id="daily_hours" type="number" step="0.5" min="0" max="16" placeholder="如 6"></label>
+            <label class="field">距初试天数（自动）<input id="days_left" type="text" readonly placeholder="由倒计时自动计算"></label>
+          </div>
+        </section>
+
+        <section class="block">
+          <div class="block-head"><span class="idx">04</span><div><h2>补充说明（选填）</h2><p>目标专业关键词、特殊想法都可以写在这里</p></div></div>
+          <textarea id="nl-text" rows="3" placeholder="如：想读计算机技术、软件工程，数学基础较弱、不想考数一、接受非全日制、家在广东希望留在省内……"></textarea>
+          <div class="pills" id="examples">
+            <span class="pill" data-q="想去杭州或南京，211 以上，085404 计算机技术，数学二，求稳，估计 330 分">杭州/南京 211 计算机</span>
+            <span class="pill" data-q="985 冲刺，北京上海，人工智能或电子信息，考数一，估计 370 分">985 冲刺 AI</span>
+            <span class="pill" data-q="求稳上岸，双非也行，软件工程，数二，估计 290 分">求稳保底</span>
+            <span class="pill" data-q="深圳或广州，通信工程，优先就业，估计 340 分">深圳通信就业</span>
+          </div>
+        </section>
+
+        <div class="row actions">
+          <button id="run-btn" class="btn primary lg" type="submit">生成择校建议 <span class="arrow">→</span></button>
+          <button id="nl-clear" class="btn" type="button">清空表单</button>
+          <span id="status" class="sub" style="margin:0"></span>
+        </div>
+        <div id="parsed" class="parsed"></div>
+      </form>
+
+      <section class="panel glass" id="estimate-panel" style="display:none">
+        <h2>你的预估初试分</h2>
+        <div class="est" id="est-box"></div>
+      </section>
+
+      <section class="panel glass" id="result-panel" style="display:none">
+        <div class="res-head">
+          <h2>推荐院校</h2>
+          <div class="legend">
+            <span><b class="dot reach"></b>冲刺</span>
+            <span><b class="dot match"></b>稳妥</span>
+            <span><b class="dot safe"></b>保底</span>
+          </div>
+        </div>
+        <div id="match-note" class="sub" style="margin:0 0 12px"></div>
+        <div id="tiers" class="tiers"></div>
+      </section>
+
+      <section class="panel glass" id="ai-panel" style="display:none">
+        <div class="res-head">
+          <h2>AI 综合建议与复习计划</h2>
+          <div style="display:flex;gap:8px;align-items:center">
+            <span id="ai-meta" class="sub" style="margin:0"></span>
+            <button id="ai-regen" class="btn sm" type="button">重新生成</button>
+          </div>
+        </div>
+        <div id="ai-body" class="ai-body"></div>
+      </section>
+    </div>
+
+    <!-- 查询院校 -->
+    <div class="tab-panel" data-panel="catalog">
+      <section class="hero glass compact">
+        <div class="hero-inner">
+          <div class="eyebrow"><span class="pulse"></span>院校专业库 · 1053 条数据</div>
+          <h1>查询<span class="dot-accent">.</span><br><em>按地区、层次、科目与分数筛选</em></h1>
+          <p class="hero-desc">支持学校 / 学院 / 专业代码关键词搜索，选中感兴趣的专业可加入「院校对比」。</p>
+        </div>
+      </section>
+      <section class="panel glass">
+        <div class="res-head"><h2>筛选条件</h2><button id="reset-filters" class="btn sm" type="button">清空条件</button></div>
+        <div class="grid">
+          <label class="field">关键词<input id="search-input" type="search" placeholder="学校、学院、方向或专业代码"></label>
+          <label class="field">省份 / 地区<select id="province-filter"><option value="">全部地区</option></select></label>
+          <label class="field">院校层次<select id="level-filter"><option value="">全部层次</option><option value="985">985</option><option value="211">211</option><option value="双一流">双一流</option><option value="双非">双非</option></select></label>
+          <label class="field">数学科目<select id="math-filter"><option value="">全部科目</option></select></label>
+          <label class="field">参考分 ≥<input id="min-score-filter" type="number" min="0" max="500" placeholder="不限"></label>
+          <label class="field">排序<select id="sort-filter"><option value="score-desc">参考分从高到低</option><option value="score-asc">参考分从低到高</option><option value="plan-desc">招生计划从多到少</option><option value="school-asc">按学校名称</option></select></label>
+        </div>
+      </section>
+      <section class="panel glass">
+        <div class="res-head"><h2>查询结果</h2><span id="results-summary" class="sub" style="margin:0"></span></div>
+        <div id="results-list" class="catalog-list"></div>
+        <nav id="pagination" class="pagination"></nav>
+      </section>
+    </div>
+
+    <!-- 院校对比 -->
+    <div class="tab-panel" data-panel="compare">
+      <section class="hero glass compact">
+        <div class="hero-inner">
+          <div class="eyebrow"><span class="pulse"></span>横向对比 · 最多 4 所</div>
+          <h1>院校对比<span class="dot-accent">.</span><br><em>把候选院校放在一起看</em></h1>
+          <p class="hero-desc">对比参考分、涨跌、招生计划、数学科目与地区。在「查询院校」或「择校建议」里点「加入对比」即可。</p>
+        </div>
+      </section>
+      <section class="panel glass">
+        <div class="res-head"><h2>对比清单 <span id="compare-count-text" class="sub" style="margin:0"></span></h2><button id="compare-clear" class="btn sm" type="button">清空</button></div>
+        <div id="compare-empty" class="empty-state">还没有加入任何院校。先去「查询院校」筛选，或在「择校建议」里点「加入对比」。</div>
+        <div id="compare-table-wrap" class="compare-table-wrap" style="display:none"></div>
+      </section>
+    </div>
+
+    <!-- 学习计划 -->
+    <div class="tab-panel" data-panel="plan">
+      <section class="hero glass countdown-hero">
+        <div class="hero-inner">
+          <div class="eyebrow"><span class="pulse"></span>2028 考研 · 实时倒计时</div>
+          <div class="cd-main"><span id="countdown-days">—</span><span class="cd-unit">天后初试</span></div>
+          <p id="exam-line" class="hero-desc">正在计算…</p>
+          <div class="cd-grid">
+            <div><strong id="countdown-weeks">—</strong><span>周</span></div>
+            <div><strong id="countdown-hours">—</strong><span>小时</span></div>
+            <div><strong id="countdown-minutes">—</strong><span>分钟</span></div>
+            <div><strong id="countdown-seconds">—</strong><span>秒</span></div>
+          </div>
+          <span id="stage-chip" class="stage-chip">—</span>
+        </div>
+      </section>
+      <section class="panel glass">
+        <div class="res-head"><h2>计划设置</h2><span class="sub" style="margin:0">距离初试天数自动同步到「择校建议」估分</span></div>
+        <div class="grid">
+          <label class="field">初试日期<select id="exam-date"><option value="2027-12-25">2028 届 · 2027-12-25（默认预估）</option><option value="2027-12-18">2027-12-18</option><option value="2028-12-23">2029 届 · 2028-12-23</option></select></label>
+          <label class="field">每天有效学习时长（小时）<input id="plan-hours" type="number" min="1" max="16" step="0.5" value="6"></label>
+          <label class="field">数学科目<select id="plan-math"><option value="数一">数一</option><option value="数二">数二</option><option value="数三">数三</option></select></label>
+        </div>
+      </section>
+      <div class="plan-grid">
+        <section class="panel glass"><h2 id="stage-title">当前阶段</h2><div id="stage-body" class="plan-body"></div></section>
+        <section class="panel glass"><h2>每日时间分配</h2><div id="alloc-body" class="plan-body"></div></section>
+      </div>
+      <section class="panel glass"><h2>关键节点</h2><div id="milestone-body" class="milestones"></div></section>
+    </div>
+  </main>
+
+  <footer>
+    <div>研选 · 基于 981 条真实 2026 院校专业参考分与公开国家线数据 · 本地运行</div>
+    <details>
+      <summary>数据来源与说明</summary>
+      <div style="margin-top:8px;max-width:760px;text-align:left">
+        院校参考分来自公开的 2026 考研院校专业整理数据（1053 条，其中 981 条含参考分）；国家线参照教育部工学门类公示。
+        自然语言解析可选用 DeepSeek 云端 API（密钥仅保存在你的浏览器本地，不上传、不写入项目文件）；未配置时用本地规则解析。
+        估分模型基于公开分数分布校准与合成画像训练，择校模型由开源小模型微调蒸馏，排序与分层仅供备考参考，不构成录取概率预测。
+      </div>
+    </details>
   </footer>
+
+  <div id="api-dialog" class="dialog">
+    <div class="box glass">
+      <h3>API 设置</h3>
+      <p>填入 DeepSeek API Key 后，补充说明将走云端模型解析，效果更好。密钥只保存在本浏览器 localStorage，不会写入项目、不会上传，也请勿提交到 GitHub。</p>
+      <label class="field">DeepSeek API Key<input id="api-key-input" type="password" placeholder="sk-..." autocomplete="off"></label>
+      <label class="field" style="margin-top:10px">接口地址（可选）<input id="api-base-input" type="text" placeholder="https://api.deepseek.com"></label>
+      <div class="row">
+        <button id="api-clear" class="btn" type="button">清除密钥</button>
+        <button id="api-cancel" class="btn" type="button">取消</button>
+        <button id="api-save" class="btn primary" type="button">保存</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="compare-bar" class="compare-bar glass" hidden>
+    <span id="compare-bar-text">已选 0 所</span>
+    <button id="compare-bar-go" class="btn primary sm" type="button">去对比 →</button>
+  </div>
+  <div id="toast" class="toast"></div>
+  <script src="data/bundle.js"></script>
+  <script src="assets/engine.js"></script>
+  <script src="assets/app.js"></script>
 </body>
 </html>

@@ -1,0 +1,45 @@
+<Slide style={{ width: '1280px', height: '720px', background: '#F7F9FC', fontFamily: 'Microsoft YaHei', eaFontFamily: 'Microsoft YaHei', padding: '0px' }}>
+  <Box style={{ position: 'absolute', top: 0, left: 0, width: 1280, height: 72, background: '#1E4FA8', flexDirection: 'row', alignItems: 'center', padding: '0px 72px' }}>
+    <Text style={{ fontSize: 32, fontWeight: 'bold', color: '#FFFFFF' }}>两个自训练模型：估分与决策</Text>
+  </Box>
+  <Box style={{ position: 'absolute', top: 94, left: 72, width: 1136, height: 556, flexDirection: 'column', gap: 16 }}>
+    <Box style={{ flexDirection: 'row', gap: 16, height: 430 }}>
+      <Box style={{ flex: 1, background: '#F1ECF9', border: '1px solid #D8CBEF', borderRadius: 8, padding: '18px 22px', flexDirection: 'column', gap: 12 }}>
+        <Box style={{ padding: '6px 14px', background: '#6B4FA8', borderRadius: 4, alignSelf: 'flex-start' }}><Text style={{ fontSize: 16, fontWeight: 'bold', color: '#FFFFFF' }}>模型一 · 个人估分</Text></Box>
+        <Text style={{ fontSize: 25, fontWeight: 'bold', color: '#6B4FA8' }}>11 维分位数回归 p10 / p50 / p90</Text>
+        <Text style={{ fontSize: 18, color: '#1A2230', lineHeight: 1.45 }}>
+          输入绩点、四六级、高数/线代/专业课成绩、四科复习进度、每日学习时长与倒计时天数，输出初试总分区间并保证 p10 ≤ p50 ≤ p90。
+        </Text>
+        <Text style={{ fontSize: 18, color: '#1A2230', lineHeight: 1.45 }}>
+          标签由公开国家线、981 条真实分数分布与院校梯队校准生成；用户填自估或模考分时按 85% 权重锚定本人分数，模型只提供区间宽度。
+        </Text>
+        <Box style={{ background: '#FFFFFF', border: '1px solid #D8CBEF', borderRadius: 6, padding: '14px 18px', marginTop: 'auto' }}>
+          <Text style={{ fontSize: 18, fontWeight: 'bold', color: '#6B4FA8' }}>合成留出集 400 条：p50 MAE 16.83 分 · 覆盖率 80.2%</Text>
+        </Box>
+      </Box>
+      <Box style={{ flex: 1, background: '#E7F4F1', border: '1px solid #BFE3DD', borderRadius: 8, padding: '18px 22px', flexDirection: 'column', gap: 12 }}>
+        <Box style={{ padding: '6px 14px', background: '#2B7A78', borderRadius: 4, alignSelf: 'flex-start' }}><Text style={{ fontSize: 16, fontWeight: 'bold', color: '#FFFFFF' }}>模型二 · 择校决策</Text></Box>
+        <Text style={{ fontSize: 25, fontWeight: 'bold', color: '#2B7A78' }}>硬约束过滤 + 18→16→8→1 MLP</Text>
+        <Text style={{ fontSize: 18, color: '#1A2230', lineHeight: 1.45 }}>
+          ① 城市/层次/专业代码/数学科目严格匹配；② 严格候选不足 6 条时按「城市→层次→数学→方向」逐级放宽并提示；③ 18 维特征送入 MLP 打分。
+        </Text>
+        <Text style={{ fontSize: 18, color: '#1A2230', lineHeight: 1.45 }}>
+          ④ 隔离 308 条门槛线后，按预估分与参考分之差划分冲刺（&lt;-3）、稳妥（-3~15）、保底（&gt;15），并给出匹配理由。
+        </Text>
+        <Box style={{ background: '#FFFFFF', border: '1px solid #BFE3DD', borderRadius: 6, padding: '14px 18px', marginTop: 'auto' }}>
+          <Text style={{ fontSize: 18, fontWeight: 'bold', color: '#2B7A78' }}>弱监督留出集 390 条：MAE 0.0486 · Spearman 0.9021</Text>
+        </Box>
+      </Box>
+    </Box>
+    <Box style={{ height: 94, background: '#FFF5E6', border: '1px solid #F0D7B4', borderRadius: 8, padding: '14px 22px', flexDirection: 'column', gap: 6, justifyContent: 'center' }}>
+      <Text style={{ fontSize: 20, fontWeight: 'bold', color: '#B86B1F' }}>指标口径说明</Text>
+      <Text style={{ fontSize: 18, color: '#1A2230', lineHeight: 1.5 }}>
+        两项指标均来自合成或弱监督留出集，反映模型对规则的拟合能力，不是真实录取预测精度；真正有真实依据的是冲稳保分档所用的 981 条 2026 参考分和硬约束匹配。
+      </Text>
+    </Box>
+  </Box>
+  <Box style={{ position: 'absolute', top: 670, left: 72, width: 1136, height: 30, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
+    <Text style={{ fontSize: 14, color: '#4A5568' }}>研选 · 2028 考研 0854 电子信息 AI 择校助手</Text>
+    <Text style={{ fontSize: 15, fontWeight: 'bold', color: '#1E4FA8' }}>06 / 09</Text>
+  </Box>
+</Slide>

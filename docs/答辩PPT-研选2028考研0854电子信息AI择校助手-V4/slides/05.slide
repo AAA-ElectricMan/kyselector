@@ -1,0 +1,53 @@
+<Slide style={{ width: '1280px', height: '720px', background: '#F7F9FC', fontFamily: 'Microsoft YaHei', eaFontFamily: 'Microsoft YaHei', padding: '0px' }}>
+  <Box style={{ position: 'absolute', top: 0, left: 0, width: 1280, height: 72, background: '#1E4FA8', flexDirection: 'row', alignItems: 'center', padding: '0px 72px' }}>
+    <Text style={{ fontSize: 32, fontWeight: 'bold', color: '#FFFFFF' }}>数据来源与口径处理</Text>
+  </Box>
+  <Box style={{ position: 'absolute', top: 94, left: 72, width: 1136, height: 556, flexDirection: 'column', gap: 12 }}>
+    <Box style={{ flexDirection: 'row', gap: 18, height: 202 }}>
+      <Box style={{ flex: 1, background: '#E8EFF8', border: '1px solid #C5D8F0', borderRadius: 8, padding: '16px 20px', justifyContent: 'center', gap: 6 }}>
+        <Text style={{ fontSize: 60, fontWeight: 'bold', color: '#1E4FA8', lineHeight: 1.05 }}>1053</Text>
+        <Text style={{ fontSize: 19, fontWeight: 'bold', color: '#1A2230' }}>条院校专业记录</Text>
+        <Text style={{ fontSize: 16, color: '#4A5568' }}>覆盖 147 所院校 · 2026 届 0854 数据</Text>
+      </Box>
+      <Box style={{ flex: 1, background: '#E7F4F1', border: '1px solid #BFE3DD', borderRadius: 8, padding: '16px 20px', justifyContent: 'center', gap: 6 }}>
+        <Text style={{ fontSize: 60, fontWeight: 'bold', color: '#2B7A78', lineHeight: 1.05 }}>981</Text>
+        <Text style={{ fontSize: 19, fontWeight: 'bold', color: '#1A2230' }}>条含 2026 参考分</Text>
+        <Text style={{ fontSize: 16, color: '#4A5568' }}>分布 254—405 分 · 均值 311.7 分</Text>
+      </Box>
+      <Box style={{ flex: 1, background: '#FFF0EE', border: '1px solid #F2C9C5', borderRadius: 8, padding: '16px 20px', justifyContent: 'center', gap: 6 }}>
+        <Text style={{ fontSize: 60, fontWeight: 'bold', color: '#D9534F', lineHeight: 1.05 }}>308</Text>
+        <Text style={{ fontSize: 19, fontWeight: 'bold', color: '#1A2230' }}>条复试门槛口径</Text>
+        <Text style={{ fontSize: 16, color: '#4A5568' }}>178 条 264 国家线 + 130 条门槛备注</Text>
+      </Box>
+    </Box>
+    <Box style={{ flexDirection: 'row', gap: 18, height: 250 }}>
+      <Box style={{ flex: 1, background: '#FFFFFF', border: '1px solid #D6DCE5', borderRadius: 8, padding: '18px 22px', flexDirection: 'column', gap: 10 }}>
+        <Text style={{ fontSize: 23, fontWeight: 'bold', color: '#B53B37' }}>门槛线的识别与隔离</Text>
+        <Text style={{ fontSize: 18, color: '#1A2230', lineHeight: 1.45 }}>
+          满足「score26 = 264」或「备注含国家线 / 校线 / 复试基本要求」任一条件的记录，排序权重降至 0.15，禁止进入冲、稳、保三档，只作为「参考」档展示并注明原因。
+        </Text>
+        <Text style={{ fontSize: 17, color: '#4A5568', lineHeight: 1.45 }}>
+          修复前「软件工程 290 分」会推荐同济、华东师大 264 分保底；修复后 12/12 均为 085405、分数 272—298。
+        </Text>
+      </Box>
+      <Box style={{ flex: 1, background: '#FFFFFF', border: '1px solid #D6DCE5', borderRadius: 8, padding: '18px 22px', flexDirection: 'column', gap: 10 }}>
+        <Text style={{ fontSize: 23, fontWeight: 'bold', color: '#2B7A78' }}>训练、评估与验收三类数据分开</Text>
+        <Text style={{ fontSize: 18, color: '#1A2230', lineHeight: 1.45 }}>
+          决策训练 2600 条弱监督样本（训练 2210 / 留出 390）；估分留出 400 条独立种子合成画像；30 条验收画像由开发时手工编写，用于检查稳定性，不是真实考生数据。
+        </Text>
+        <Text style={{ fontSize: 17, color: '#4A5568', lineHeight: 1.45 }}>
+          公开锚点：教育部工学国家线 2021—2026 为 263 / 273 / 273 / 273 / 260 / 264。
+        </Text>
+      </Box>
+    </Box>
+    <Box style={{ height: 80, background: '#FFF5E6', border: '1px solid #F0D7B4', borderRadius: 8, padding: '14px 22px', justifyContent: 'center' }}>
+      <Text style={{ fontSize: 18, color: '#1A2230', lineHeight: 1.45 }}>
+        数据口径诚实说明：参考分非逐条官方核验，混合国家线、复试线与录取分；对 2028 届存在两年滞后，界面不输出录取概率。
+      </Text>
+    </Box>
+  </Box>
+  <Box style={{ position: 'absolute', top: 670, left: 72, width: 1136, height: 30, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
+    <Text style={{ fontSize: 14, color: '#4A5568' }}>研选 · 2028 考研 0854 电子信息 AI 择校助手</Text>
+    <Text style={{ fontSize: 15, fontWeight: 'bold', color: '#1E4FA8' }}>05 / 09</Text>
+  </Box>
+</Slide>

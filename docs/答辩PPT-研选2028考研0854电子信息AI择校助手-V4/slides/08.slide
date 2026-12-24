@@ -1,0 +1,40 @@
+<Slide style={{ width: '1280px', height: '720px', background: '#F7F9FC', fontFamily: 'Microsoft YaHei', eaFontFamily: 'Microsoft YaHei', padding: '0px' }}>
+  <Box style={{ position: 'absolute', top: 0, left: 0, width: 1280, height: 72, background: '#1E4FA8', flexDirection: 'row', alignItems: 'center', padding: '0px 72px' }}>
+    <Text style={{ fontSize: 32, fontWeight: 'bold', color: '#FFFFFF' }}>功能实现与界面演示</Text>
+  </Box>
+  <Box style={{ position: 'absolute', top: 94, left: 72, width: 1136, height: 556, flexDirection: 'column', gap: 16 }}>
+    <Box style={{ flexDirection: 'row', gap: 20, height: 462 }}>
+      <Box style={{ width: 556, background: '#FFFFFF', border: '1px solid #D6DCE5', borderRadius: 8, padding: '14px', flexDirection: 'column', gap: 10 }}>
+        <Image src="assets/home.png" style={{ width: 526, height: 386, objectFit: 'cover', borderRadius: 6 }} />
+        <Text style={{ fontSize: 16, color: '#4A5568', textAlign: 'center' }}>主页面：白底毛玻璃表单与四标签导航</Text>
+      </Box>
+      <Box style={{ flex: 1, flexDirection: 'column', gap: 10 }}>
+        <Box style={{ flex: 1, background: '#E8EFF8', border: '1px solid #C5D8F0', borderRadius: 8, padding: '12px 16px', flexDirection: 'column', gap: 4 }}>
+          <Text style={{ fontSize: 19, fontWeight: 'bold', color: '#1E4FA8' }}>择校建议</Text>
+          <Text style={{ fontSize: 16, color: '#1A2230', lineHeight: 1.4 }}>选填表单与补充说明 → 预估分 → 冲/稳/保卡片 → AI 综合建议与四科复习计划；距初试天数由倒计时自动同步。</Text>
+        </Box>
+        <Box style={{ flex: 1, background: '#E7F4F1', border: '1px solid #BFE3DD', borderRadius: 8, padding: '12px 16px', flexDirection: 'column', gap: 4 }}>
+          <Text style={{ fontSize: 19, fontWeight: 'bold', color: '#2B7A78' }}>查询院校</Text>
+          <Text style={{ fontSize: 16, color: '#1A2230', lineHeight: 1.4 }}>1053 条记录按关键词、地区、层次、数学科目与最低分筛选排序，每页 18 条，可一键加入对比。</Text>
+        </Box>
+        <Box style={{ flex: 1, background: '#F1ECF9', border: '1px solid #D8CBEF', borderRadius: 8, padding: '12px 16px', flexDirection: 'column', gap: 4 }}>
+          <Text style={{ fontSize: 19, fontWeight: 'bold', color: '#6B4FA8' }}>院校对比</Text>
+          <Text style={{ fontSize: 16, color: '#1A2230', lineHeight: 1.4 }}>最多 4 所横向对比参考分、涨跌、招生计划、数学科目与官网；表头带专业代码区分同校不同方向。</Text>
+        </Box>
+        <Box style={{ flex: 1, background: '#FFF5E6', border: '1px solid #F0D7B4', borderRadius: 8, padding: '12px 16px', flexDirection: 'column', gap: 4 }}>
+          <Text style={{ fontSize: 19, fontWeight: 'bold', color: '#B86B1F' }}>学习计划</Text>
+          <Text style={{ fontSize: 16, color: '#1A2230', lineHeight: 1.4 }}>距初试实时倒计时（天/周/小时/分/秒）、阶段建议、每日时间分配条与关键节点，默认 2027-12-25。</Text>
+        </Box>
+      </Box>
+    </Box>
+    <Box style={{ height: 78, background: '#FFFFFF', border: '1px solid #D6DCE5', borderRadius: 8, padding: '12px 22px', justifyContent: 'center' }}>
+      <Text style={{ fontSize: 17, color: '#1A2230', lineHeight: 1.45 }}>
+        交互实测：填「杭州、南京 + 085404 + 全日制 + 自估 330 分」与补充说明，云端解析 10 字段全对 → 预估 299—327—355 → 严格匹配 6 条 → 输出 12 张推荐卡与 4 科复习计划。
+      </Text>
+    </Box>
+  </Box>
+  <Box style={{ position: 'absolute', top: 670, left: 72, width: 1136, height: 30, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
+    <Text style={{ fontSize: 14, color: '#4A5568' }}>研选 · 2028 考研 0854 电子信息 AI 择校助手</Text>
+    <Text style={{ fontSize: 15, fontWeight: 'bold', color: '#1E4FA8' }}>08 / 09</Text>
+  </Box>
+</Slide>

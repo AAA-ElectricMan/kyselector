@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.env
+.env.*
+*.log
+
+# 密钥与本地配置（绝不提交）
+*api_key*
+*api-key*
+secrets.*
+
+# 归档的旧版 V3（含大文件与本机配置，仅本地追溯）
+/legacy_v3/
+
+# 大模型权重与训练缓存（不进仓库；保留 2.1MB 的 LoRA adapter 作为微调证据）
+/models/*.gguf
+/models/decision_teacher/tokenizer*
+/models/decision_teacher/chat_template.jinja
+/.cache/
+/.trainenv/
+
+# 便携 Python 运行时（体积大且平台相关，本地保留，不进仓库）
+/runtime/
+
+# 生成过程缓存与命令日志
+**/.cache/
+**/.slidep/
+
+# IDE
+.vscode/
+.idea/

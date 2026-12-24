@@ -1,0 +1,1810 @@
+{
+  "total": 30,
+  "passed": 30,
+  "cases": [
+    {
+      "id": 1,
+      "input": "想去杭州读计算机技术，211，数二，求稳，330分",
+      "engine": "local_fallback",
+      "preferences": {
+        "cities": [
+          "杭州"
+        ],
+        "levels": [
+          "211"
+        ],
+        "codes": [
+          "085404"
+        ],
+        "keywords": [],
+        "risk": "保守",
+        "goal": "safe",
+        "study_mode": "",
+        "degree_type": "",
+        "math": "数二",
+        "score_hint": 330
+      },
+      "estimate": {
+        "p10": 300,
+        "p50": 327,
+        "p90": 354,
+        "anchored_on_mock": true,
+        "model": "quantile-linear-v2",
+        "note": "备考区间参考，基于公开分布校准与合成画像训练，非真实个人成绩预测。"
+      },
+      "top3": [
+        {
+          "school": "湖南师范大学",
+          "code": "085404",
+          "score26": 308,
+          "tier": "保底",
+          "fit": 0.76
+        },
+        {
+          "school": "湖南师范大学",
+          "code": "085404",
+          "score26": 308,
+          "tier": "保底",
+          "fit": 0.76
+        },
+        {
+          "school": "合肥工业大学",
+          "code": "085404",
+          "score26": 299,
+          "tier": "保底",
+          "fit": 0.76
+        }
+      ],
+      "checks": {
+        "有预估分区间": true,
+        "有Top3推荐": true,
+        "无概率字段": true,
+        "有有效分档推荐": true,
+        "硬约束命中": true
+      },
+      "passed": true
+    },
+    {
+      "id": 2,
+      "input": "985冲刺，北京上海，人工智能，数一，370分",
+      "engine": "local_fallback",
+      "preferences": {
+        "cities": [
+          "北京",
+          "上海"
+        ],
+        "levels": [
+          "985"
+        ],
+        "codes": [
+          "085410"
+        ],
+        "keywords": [],
+        "risk": "进取",
+        "goal": "",
+        "study_mode": "",
+        "degree_type": "",
+        "math": "数一",
+        "score_hint": 370
+      },
+      "estimate": {
+        "p10": 334,
+        "p50": 361,
+        "p90": 388,
+        "anchored_on_mock": true,
+        "model": "quantile-linear-v2",
+        "note": "备考区间参考，基于公开分布校准与合成画像训练，非真实个人成绩预测。"
+      },
+      "top3": [
+        {
+          "school": "西北工业大学",
+          "code": "085410",
+          "score26": 355,
+          "tier": "稳妥",
+          "fit": 0.76
+        },
+        {
+          "school": "东南大学",
+          "code": "085410",
+          "score26": 353,
+          "tier": "稳妥",
+          "fit": 0.75
+        },
+        {
+          "school": "南京大学",
+          "code": "085410",
+          "score26": 353,
+          "tier": "稳妥",
+          "fit": 0.75
+        }
+      ],
+      "checks": {
+        "有预估分区间": true,
+        "有Top3推荐": true,
+        "无概率字段": true,
+        "有有效分档推荐": true,
+        "硬约束命中": true
+      },
+      "passed": true
+    },
+    {
+      "id": 3,
+      "input": "求稳上岸，双非也行，软件工程，数二，290分",
+      "engine": "local_fallback",
+      "preferences": {
+        "cities": [],
+        "levels": [
+          "双非"
+        ],
+        "codes": [
+          "085405"
+        ],
+        "keywords": [],
+        "risk": "保守",
+        "goal": "safe",
+        "study_mode": "",
+        "degree_type": "",
+        "math": "数二",
+        "score_hint": 290
+      },
+      "estimate": {
+        "p10": 266,
+        "p50": 293,
+        "p90": 320,
+        "anchored_on_mock": true,
+        "model": "quantile-linear-v2",
+        "note": "备考区间参考，基于公开分布校准与合成画像训练，非真实个人成绩预测。"
+      },
+      "top3": [
+        {
+          "school": "扬州大学",
+          "code": "085405",
+          "score26": 267,
+          "tier": "保底",
+          "fit": 0.65
+        },
+        {
+          "school": "上海海事大学",
+          "code": "085405",
+          "score26": 271,
+          "tier": "保底",
+          "fit": 0.63
+        },
+        {
+          "school": "杭州电子科技大学",
+          "code": "085405",
+          "score26": 290,
+          "tier": "稳妥",
+          "fit": 0.62
+        }
+      ],
+      "checks": {
+        "有预估分区间": true,
+        "有Top3推荐": true,
+        "无概率字段": true,
+        "有有效分档推荐": true,
+        "硬约束命中": true
+      },
+      "passed": true
+    },
+    {
+      "id": 4,
+      "input": "深圳或广州，通信工程，优先就业，340分",
+      "engine": "local_fallback",
+      "preferences": {
+        "cities": [
+          "广州",
+          "深圳"
+        ],
+        "levels": [],
+        "codes": [
+          "085402"
+        ],
+        "keywords": [],
+        "risk": "",
+        "goal": "employment",
+        "study_mode": "",
+        "degree_type": "",
+        "math": "",
+        "score_hint": 340
+      },
+      "estimate": {
+        "p10": 308,
+        "p50": 335,
+        "p90": 363,
+        "anchored_on_mock": true,
+        "model": "quantile-linear-v2",
+        "note": "备考区间参考，基于公开分布校准与合成画像训练，非真实个人成绩预测。"
+      },
+      "top3": [
+        {
+          "school": "华南师范大学",
+          "code": "085402",
+          "score26": 280,
+          "tier": "保底",
+          "fit": 0.55
+        },
+        {
+          "school": "西安电子科技大学",
+          "code": "085402",
+          "score26": 345,
+          "tier": "冲刺",
+          "fit": 0.53
+        },
+        {
+          "school": "华北电力大学(保定)",
+          "code": "085402",
+          "score26": 330,
+          "tier": "稳妥",
+          "fit": 0.53
+        }
+      ],
+      "checks": {
+        "有预估分区间": true,
+        "有Top3推荐": true,
+        "无概率字段": true,
+        "有有效分档推荐": true,
+        "硬约束命中": true
+      },
+      "passed": true
+    },
+    {
+      "id": 5,
+      "input": "不想考数一，想考数二，杭州330分左右",
+      "engine": "local_fallback",
+      "preferences": {
+        "cities": [
+          "杭州"
+        ],
+        "levels": [],
+        "codes": [],
+        "keywords": [],
+        "risk": "",
+        "goal": "",
+        "study_mode": "",
+        "degree_type": "",
+        "math": "数二",
+        "score_hint": 330
+      },
+      "estimate": {
+        "p10": 300,
+        "p50": 327,
+        "p90": 354,
+        "anchored_on_mock": true,
+        "model": "quantile-linear-v2",
+        "note": "备考区间参考，基于公开分布校准与合成画像训练，非真实个人成绩预测。"
+      },
+      "top3": [
+        {
+          "school": "浙江理工大学",
+          "code": "085404",
+          "score26": 338,
+          "tier": "冲刺",
+          "fit": 0.48
+        },
+        {
+          "school": "浙江理工大学",
+          "code": "085410",
+          "score26": 335,
+          "tier": "冲刺",
+          "fit": 0.48
+        },
+        {
+          "school": "浙江理工大学",
+          "code": "085406",
+          "score26": 337,
+          "tier": "冲刺",
+          "fit": 0.47
+        }
+      ],
+      "checks": {
+        "有预估分区间": true,
+        "有Top3推荐": true,
+        "无概率字段": true,
+        "有有效分档推荐": true,
+        "硬约束命中": true
+      },
+      "passed": true
+    },
+    {
+      "id": 6,
+      "input": "南京211，085404，全日制专硕，350分",
+      "engine": "local_fallback",
+      "preferences": {
+        "cities": [
+          "南京"
+        ],
+        "levels": [
+          "211"
+        ],
+        "codes": [
+          "085404"
+        ],
+        "keywords": [],
+        "risk": "",
+        "goal": "",
+        "study_mode": "全日制",
+        "degree_type": "专业学位",
+        "math": "",
+        "score_hint": 350
+      },
+      "estimate": {
+        "p10": 317,
+        "p50": 344,
+        "p90": 371,
+        "anchored_on_mock": true,
+        "model": "quantile-linear-v2",
+        "note": "备考区间参考，基于公开分布校准与合成画像训练，非真实个人成绩预测。"
+      },
+      "top3": [
+        {
+          "school": "南京航空航天大学",
+          "code": "085404",
+          "score26": 341,
+          "tier": "稳妥",
+          "fit": 0.85
+        },
+        {
+          "school": "南京理工大学",
+          "code": "085404",
+          "score26": 360,
+          "tier": "冲刺",
+          "fit": 0.84
+        },
+        {
+          "school": "东北林业大学",
+          "code": "085404",
+          "score26": 328,
+          "tier": "保底",
+          "fit": 0.72
+        }
+      ],
+      "checks": {
+        "有预估分区间": true,
+        "有Top3推荐": true,
+        "无概率字段": true,
+        "有有效分档推荐": true,
+        "硬约束命中": true
+      },
+      "passed": true
+    },
+    {
+      "id": 7,
+      "input": "武汉985，电子信息大类，数一，冲刺，380分",
+      "engine": "local_fallback",
+      "preferences": {
+        "cities": [
+          "武汉"
+        ],
+        "levels": [
+          "985"
+        ],
+        "codes": [
+          "085400"
+        ],
+        "keywords": [],
+        "risk": "进取",
+        "goal": "",
+        "study_mode": "",
+        "degree_type": "",
+        "math": "数一",
+        "score_hint": 380
+      },
+      "estimate": {
+        "p10": 342,
+        "p50": 369,
+        "p90": 397,
+        "anchored_on_mock": true,
+        "model": "quantile-linear-v2",
+        "note": "备考区间参考，基于公开分布校准与合成画像训练，非真实个人成绩预测。"
+      },
+      "top3": [
+        {
+          "school": "华中科技大学",
+          "code": "085400",
+          "score26": 355,
+          "tier": "稳妥",
+          "fit": 0.85
+        },
+        {
+          "school": "武汉大学",
+          "code": "085400",
+          "score26": 390,
+          "tier": "冲刺",
+          "fit": 0.84
+        },
+        {
+          "school": "武汉大学",
+          "code": "085400",
+          "score26": 390,
+          "tier": "冲刺",
+          "fit": 0.84
+        }
+      ],
+      "checks": {
+        "有预估分区间": true,
+        "有Top3推荐": true,
+        "无概率字段": true,
+        "有有效分档推荐": true,
+        "硬约束命中": true
+      },
+      "passed": true
+    },
+    {
+      "id": 8,
+      "input": "成都电子科技大学方向的通信工程，360分",
+      "engine": "local_fallback",
+      "preferences": {
+        "cities": [
+          "成都"
+        ],
+        "levels": [],
+        "codes": [
+          "085402"
+        ],
+        "keywords": [],
+        "risk": "",
+        "goal": "",
+        "study_mode": "",
+        "degree_type": "",
+        "math": "",
+        "score_hint": 360
+      },
+      "estimate": {
+        "p10": 325,
+        "p50": 352,
+        "p90": 380,
+        "anchored_on_mock": true,
+        "model": "quantile-linear-v2",
+        "note": "备考区间参考，基于公开分布校准与合成画像训练，非真实个人成绩预测。"
+      },
+      "top3": [
+        {
+          "school": "西南交通大学",
+          "code": "085402",
+          "score26": 370,
+          "tier": "冲刺",
+          "fit": 0.67
+        },
+        {
+          "school": "成都理工大学",
+          "code": "085402",
+          "score26": 326,
+          "tier": "保底",
+          "fit": 0.63
+        },
+        {
+          "school": "电子科技大学",
+          "code": "085402",
+          "score26": 300,
+          "tier": "保底",
+          "fit": 0.57
+        }
+      ],
+      "checks": {
+        "有预估分区间": true,
+        "有Top3推荐": true,
+        "无概率字段": true,
+        "有有效分档推荐": true,
+        "硬约束命中": true
+      },
+      "passed": true
+    },
+    {
+      "id": 9,
+      "input": "上海交大或浙大，计算机技术，数一，390分",
+      "engine": "local_fallback",
+      "preferences": {
+        "cities": [
+          "上海"
+        ],
+        "levels": [],
+        "codes": [
+          "085404"
+        ],
+        "keywords": [],
+        "risk": "",
+        "goal": "",
+        "study_mode": "",
+        "degree_type": "",
+        "math": "数一",
+        "score_hint": 390
+      },
+      "estimate": {
+        "p10": 351,
+        "p50": 378,
+        "p90": 405,
+        "anchored_on_mock": true,
+        "model": "quantile-linear-v2",
+        "note": "备考区间参考，基于公开分布校准与合成画像训练，非真实个人成绩预测。"
+      },
+      "top3": [
+        {
+          "school": "华东理工大学",
+          "code": "085404",
+          "score26": 369,
+          "tier": "稳妥",
+          "fit": 0.69
+        },
+        {
+          "school": "东华大学",
+          "code": "085404",
+          "score26": 353,
+          "tier": "参考",
+          "fit": 0.52
+        },
+        {
+          "school": "上海理工大学",
+          "code": "085404",
+          "score26": 310,
+          "tier": "保底",
+          "fit": 0.5
+        }
+      ],
+      "checks": {
+        "有预估分区间": true,
+        "有Top3推荐": true,
+        "无概率字段": true,
+        "有有效分档推荐": true,
+        "硬约束命中": true
+      },
+      "passed": true
+    },
+    {
+      "id": 10,
+      "input": "西安电子科技大学，人工智能，求稳，355分",
+      "engine": "local_fallback",
+      "preferences": {
+        "cities": [
+          "西安"
+        ],
+        "levels": [],
+        "codes": [
+          "085410"
+        ],
+        "keywords": [],
+        "risk": "保守",
+        "goal": "safe",
+        "study_mode": "",
+        "degree_type": "",
+        "math": "",
+        "score_hint": 355
+      },
+      "estimate": {
+        "p10": 321,
+        "p50": 348,
+        "p90": 375,
+        "anchored_on_mock": true,
+        "model": "quantile-linear-v2",
+        "note": "备考区间参考，基于公开分布校准与合成画像训练，非真实个人成绩预测。"
+      },
+      "top3": [
+        {
+          "school": "西北工业大学",
+          "code": "085410",
+          "score26": 310,
+          "tier": "保底",
+          "fit": 0.69
+        },
+        {
+          "school": "长安大学",
+          "code": "085410",
+          "score26": 309,
+          "tier": "保底",
+          "fit": 0.68
+        },
+        {
+          "school": "西安邮电大学",
+          "code": "085410",
+          "score26": 350,
+          "tier": "稳妥",
+          "fit": 0.66
+        }
+      ],
+      "checks": {
+        "有预估分区间": true,
+        "有Top3推荐": true,
+        "无概率字段": true,
+        "有有效分档推荐": true,
+        "硬约束命中": true
+      },
+      "passed": true
+    },
+    {
+      "id": 11,
+      "input": "合肥工业大学，控制工程，数二，310分",
+      "engine": "local_fallback",
+      "preferences": {
+        "cities": [
+          "合肥"
+        ],
+        "levels": [],
+        "codes": [
+          "085406"
+        ],
+        "keywords": [],
+        "risk": "",
+        "goal": "",
+        "study_mode": "",
+        "degree_type": "",
+        "math": "数二",
+        "score_hint": 310
+      },
+      "estimate": {
+        "p10": 283,
+        "p50": 310,
+        "p90": 337,
+        "anchored_on_mock": true,
+        "model": "quantile-linear-v2",
+        "note": "备考区间参考，基于公开分布校准与合成画像训练，非真实个人成绩预测。"
+      },
+      "top3": [
+        {
+          "school": "合肥工业大学",
+          "code": "085406",
+          "score26": 303,
+          "tier": "稳妥",
+          "fit": 0.69
+        },
+        {
+          "school": "合肥工业大学",
+          "code": "085406",
+          "score26": 394,
+          "tier": "冲刺",
+          "fit": 0.52
+        },
+        {
+          "school": "北京交通大学",
+          "code": "085406",
+          "score26": 307,
+          "tier": "稳妥",
+          "fit": 0.51
+        }
+      ],
+      "checks": {
+        "有预估分区间": true,
+        "有Top3推荐": true,
+        "无概率字段": true,
+        "有有效分档推荐": true,
+        "硬约束命中": true
+      },
+      "passed": true
+    },
+    {
+      "id": 12,
+      "input": "北京邮电大学，085404，数一，375分",
+      "engine": "local_fallback",
+      "preferences": {
+        "cities": [
+          "北京"
+        ],
+        "levels": [],
+        "codes": [
+          "085404"
+        ],
+        "keywords": [],
+        "risk": "",
+        "goal": "",
+        "study_mode": "",
+        "degree_type": "",
+        "math": "数一",
+        "score_hint": 375
+      },
+      "estimate": {
+        "p10": 338,
+        "p50": 365,
+        "p90": 392,
+        "anchored_on_mock": true,
+        "model": "quantile-linear-v2",
+        "note": "备考区间参考，基于公开分布校准与合成画像训练，非真实个人成绩预测。"
+      },
+      "top3": [
+        {
+          "school": "北京邮电大学",
+          "code": "085404",
+          "score26": 345,
+          "tier": "保底",
+          "fit": 0.76
+        },
+        {
+          "school": "北京工业大学",
+          "code": "085404",
+          "score26": 365,
+          "tier": "稳妥",
+          "fit": 0.72
+        },
+        {
+          "school": "中国石油大学(北京)",
+          "code": "085404",
+          "score26": 360,
+          "tier": "稳妥",
+          "fit": 0.72
+        }
+      ],
+      "checks": {
+        "有预估分区间": true,
+        "有Top3推荐": true,
+        "无概率字段": true,
+        "有有效分档推荐": true,
+        "硬约束命中": true
+      },
+      "passed": true
+    },
+    {
+      "id": 13,
+      "input": "苏州大学，软件工程，专硕，320分",
+      "engine": "local_fallback",
+      "preferences": {
+        "cities": [
+          "苏州"
+        ],
+        "levels": [],
+        "codes": [
+          "085405"
+        ],
+        "keywords": [],
+        "risk": "",
+        "goal": "",
+        "study_mode": "",
+        "degree_type": "专业学位",
+        "math": "",
+        "score_hint": 320
+      },
+      "estimate": {
+        "p10": 291,
+        "p50": 318,
+        "p90": 345,
+        "anchored_on_mock": true,
+        "model": "quantile-linear-v2",
+        "note": "备考区间参考，基于公开分布校准与合成画像训练，非真实个人成绩预测。"
+      },
+      "top3": [
+        {
+          "school": "苏州大学",
+          "code": "085405",
+          "score26": 346,
+          "tier": "冲刺",
+          "fit": 0.64
+        },
+        {
+          "school": "华南师范大学",
+          "code": "085405",
+          "score26": 326,
+          "tier": "冲刺",
+          "fit": 0.52
+        },
+        {
+          "school": "华东师范大学",
+          "code": "085405",
+          "score26": 318,
+          "tier": "稳妥",
+          "fit": 0.52
+        }
+      ],
+      "checks": {
+        "有预估分区间": true,
+        "有Top3推荐": true,
+        "无概率字段": true,
+        "有有效分档推荐": true,
+        "硬约束命中": true
+      },
+      "passed": true
+    },
+    {
+      "id": 14,
+      "input": "华南理工大学，集成电路，985，360分",
+      "engine": "local_fallback",
+      "preferences": {
+        "cities": [],
+        "levels": [
+          "985"
+        ],
+        "codes": [
+          "085403"
+        ],
+        "keywords": [],
+        "risk": "",
+        "goal": "",
+        "study_mode": "",
+        "degree_type": "",
+        "math": "",
+        "score_hint": 360
+      },
+      "estimate": {
+        "p10": 325,
+        "p50": 352,
+        "p90": 380,
+        "anchored_on_mock": true,
+        "model": "quantile-linear-v2",
+        "note": "备考区间参考，基于公开分布校准与合成画像训练，非真实个人成绩预测。"
+      },
+      "top3": [
+        {
+          "school": "东南大学",
+          "code": "085403",
+          "score26": 355,
+          "tier": "稳妥",
+          "fit": 0.69
+        },
+        {
+          "school": "电子科技大学",
+          "code": "085403",
+          "score26": 350,
+          "tier": "稳妥",
+          "fit": 0.69
+        },
+        {
+          "school": "西安交通大学",
+          "code": "085403",
+          "score26": 350,
+          "tier": "稳妥",
+          "fit": 0.69
+        }
+      ],
+      "checks": {
+        "有预估分区间": true,
+        "有Top3推荐": true,
+        "无概率字段": true,
+        "有有效分档推荐": true,
+        "硬约束命中": true
+      },
+      "passed": true
+    },
+    {
+      "id": 15,
+      "input": "杭州电子科技大学，电子信息，就业，315分",
+      "engine": "local_fallback",
+      "preferences": {
+        "cities": [
+          "杭州"
+        ],
+        "levels": [],
+        "codes": [
+          "085400"
+        ],
+        "keywords": [],
+        "risk": "",
+        "goal": "employment",
+        "study_mode": "",
+        "degree_type": "",
+        "math": "",
+        "score_hint": 315
+      },
+      "estimate": {
+        "p10": 287,
+        "p50": 314,
+        "p90": 341,
+        "anchored_on_mock": true,
+        "model": "quantile-linear-v2",
+        "note": "备考区间参考，基于公开分布校准与合成画像训练，非真实个人成绩预测。"
+      },
+      "top3": [
+        {
+          "school": "浙江大学",
+          "code": "085400",
+          "score26": 373,
+          "tier": "冲刺",
+          "fit": 0.58
+        },
+        {
+          "school": "浙江大学",
+          "code": "085400",
+          "score26": 373,
+          "tier": "冲刺",
+          "fit": 0.58
+        },
+        {
+          "school": "浙江大学",
+          "code": "085400",
+          "score26": 377,
+          "tier": "冲刺",
+          "fit": 0.57
+        }
+      ],
+      "checks": {
+        "有预估分区间": true,
+        "有Top3推荐": true,
+        "无概率字段": true,
+        "有有效分档推荐": true,
+        "硬约束命中": true
+      },
+      "passed": true
+    },
+    {
+      "id": 16,
+      "input": "B区求稳，宁夏大学或石河子大学，290分",
+      "engine": "local_fallback",
+      "preferences": {
+        "cities": [
+          "宁夏"
+        ],
+        "levels": [],
+        "codes": [],
+        "keywords": [],
+        "risk": "保守",
+        "goal": "safe",
+        "study_mode": "",
+        "degree_type": "",
+        "math": "",
+        "score_hint": 290
+      },
+      "estimate": {
+        "p10": 266,
+        "p50": 293,
+        "p90": 320,
+        "anchored_on_mock": true,
+        "model": "quantile-linear-v2",
+        "note": "备考区间参考，基于公开分布校准与合成画像训练，非真实个人成绩预测。"
+      },
+      "top3": [
+        {
+          "school": "宁夏大学",
+          "code": "085404",
+          "score26": 290,
+          "tier": "稳妥",
+          "fit": 0.43
+        },
+        {
+          "school": "宁夏大学",
+          "code": "085402",
+          "score26": 306,
+          "tier": "冲刺",
+          "fit": 0.37
+        },
+        {
+          "school": "东南大学",
+          "code": "085400",
+          "score26": 270,
+          "tier": "保底",
+          "fit": 0.28
+        }
+      ],
+      "checks": {
+        "有预估分区间": true,
+        "有Top3推荐": true,
+        "无概率字段": true,
+        "有有效分档推荐": true,
+        "硬约束命中": true
+      },
+      "passed": true
+    },
+    {
+      "id": 17,
+      "input": "天津大学，计算机技术，数一，进取，370分",
+      "engine": "local_fallback",
+      "preferences": {
+        "cities": [
+          "天津"
+        ],
+        "levels": [],
+        "codes": [
+          "085404"
+        ],
+        "keywords": [],
+        "risk": "进取",
+        "goal": "",
+        "study_mode": "",
+        "degree_type": "",
+        "math": "数一",
+        "score_hint": 370
+      },
+      "estimate": {
+        "p10": 334,
+        "p50": 361,
+        "p90": 388,
+        "anchored_on_mock": true,
+        "model": "quantile-linear-v2",
+        "note": "备考区间参考，基于公开分布校准与合成画像训练，非真实个人成绩预测。"
+      },
+      "top3": [
+        {
+          "school": "电子科技大学",
+          "code": "085404",
+          "score26": 355,
+          "tier": "稳妥",
+          "fit": 0.6
+        },
+        {
+          "school": "东南大学",
+          "code": "085404",
+          "score26": 344,
+          "tier": "保底",
+          "fit": 0.57
+        },
+        {
+          "school": "北京邮电大学",
+          "code": "085404",
+          "score26": 345,
+          "tier": "保底",
+          "fit": 0.56
+        }
+      ],
+      "checks": {
+        "有预估分区间": true,
+        "有Top3推荐": true,
+        "无概率字段": true,
+        "有有效分档推荐": true,
+        "硬约束命中": true
+      },
+      "passed": true
+    },
+    {
+      "id": 18,
+      "input": "东南大学，通信工程，冲刺，385分",
+      "engine": "local_fallback",
+      "preferences": {
+        "cities": [],
+        "levels": [],
+        "codes": [
+          "085402"
+        ],
+        "keywords": [],
+        "risk": "进取",
+        "goal": "",
+        "study_mode": "",
+        "degree_type": "",
+        "math": "",
+        "score_hint": 385
+      },
+      "estimate": {
+        "p10": 347,
+        "p50": 374,
+        "p90": 401,
+        "anchored_on_mock": true,
+        "model": "quantile-linear-v2",
+        "note": "备考区间参考，基于公开分布校准与合成画像训练，非真实个人成绩预测。"
+      },
+      "top3": [
+        {
+          "school": "北京工业大学",
+          "code": "085402",
+          "score26": 378,
+          "tier": "冲刺",
+          "fit": 0.55
+        },
+        {
+          "school": "苏州大学",
+          "code": "085402",
+          "score26": 391,
+          "tier": "冲刺",
+          "fit": 0.54
+        },
+        {
+          "school": "南京理工大学",
+          "code": "085402",
+          "score26": 390,
+          "tier": "冲刺",
+          "fit": 0.54
+        }
+      ],
+      "checks": {
+        "有预估分区间": true,
+        "有Top3推荐": true,
+        "无概率字段": true,
+        "有有效分档推荐": true,
+        "硬约束命中": true
+      },
+      "passed": true
+    },
+    {
+      "id": 19,
+      "input": "湖南大学，085410人工智能，数二，345分",
+      "engine": "local_fallback",
+      "preferences": {
+        "cities": [
+          "湖南"
+        ],
+        "levels": [],
+        "codes": [
+          "085410"
+        ],
+        "keywords": [],
+        "risk": "",
+        "goal": "",
+        "study_mode": "",
+        "degree_type": "",
+        "math": "数二",
+        "score_hint": 345
+      },
+      "estimate": {
+        "p10": 313,
+        "p50": 340,
+        "p90": 367,
+        "anchored_on_mock": true,
+        "model": "quantile-linear-v2",
+        "note": "备考区间参考，基于公开分布校准与合成画像训练，非真实个人成绩预测。"
+      },
+      "top3": [
+        {
+          "school": "中南大学",
+          "code": "085410",
+          "score26": 345,
+          "tier": "冲刺",
+          "fit": 0.79
+        },
+        {
+          "school": "湖南师范大学",
+          "code": "085410",
+          "score26": 325,
+          "tier": "稳妥",
+          "fit": 0.77
+        },
+        {
+          "school": "中国海洋大学",
+          "code": "085410",
+          "score26": 344,
+          "tier": "冲刺",
+          "fit": 0.61
+        }
+      ],
+      "checks": {
+        "有预估分区间": true,
+        "有Top3推荐": true,
+        "无概率字段": true,
+        "有有效分档推荐": true,
+        "硬约束命中": true
+      },
+      "passed": true
+    },
+    {
+      "id": 20,
+      "input": "重庆邮电大学，通信工程，双非，305分",
+      "engine": "local_fallback",
+      "preferences": {
+        "cities": [
+          "重庆"
+        ],
+        "levels": [
+          "双非"
+        ],
+        "codes": [
+          "085402"
+        ],
+        "keywords": [],
+        "risk": "",
+        "goal": "",
+        "study_mode": "",
+        "degree_type": "",
+        "math": "",
+        "score_hint": 305
+      },
+      "estimate": {
+        "p10": 279,
+        "p50": 306,
+        "p90": 333,
+        "anchored_on_mock": true,
+        "model": "quantile-linear-v2",
+        "note": "备考区间参考，基于公开分布校准与合成画像训练，非真实个人成绩预测。"
+      },
+      "top3": [
+        {
+          "school": "重庆邮电大学",
+          "code": "085402",
+          "score26": 343,
+          "tier": "冲刺",
+          "fit": 0.75
+        },
+        {
+          "school": "扬州大学",
+          "code": "085402",
+          "score26": 305,
+          "tier": "稳妥",
+          "fit": 0.66
+        },
+        {
+          "school": "杭州电子科技大学",
+          "code": "085402",
+          "score26": 304,
+          "tier": "稳妥",
+          "fit": 0.66
+        }
+      ],
+      "checks": {
+        "有预估分区间": true,
+        "有Top3推荐": true,
+        "无概率字段": true,
+        "有有效分档推荐": true,
+        "硬约束命中": true
+      },
+      "passed": true
+    },
+    {
+      "id": 21,
+      "input": "哈尔滨工业大学，计算机，数一，375分",
+      "engine": "local_fallback",
+      "preferences": {
+        "cities": [
+          "哈尔滨"
+        ],
+        "levels": [],
+        "codes": [
+          "085404"
+        ],
+        "keywords": [],
+        "risk": "",
+        "goal": "",
+        "study_mode": "",
+        "degree_type": "",
+        "math": "数一",
+        "score_hint": 375
+      },
+      "estimate": {
+        "p10": 338,
+        "p50": 365,
+        "p90": 392,
+        "anchored_on_mock": true,
+        "model": "quantile-linear-v2",
+        "note": "备考区间参考，基于公开分布校准与合成画像训练，非真实个人成绩预测。"
+      },
+      "top3": [
+        {
+          "school": "东北林业大学",
+          "code": "085404",
+          "score26": 328,
+          "tier": "保底",
+          "fit": 0.62
+        },
+        {
+          "school": "东北林业大学",
+          "code": "085404",
+          "score26": 328,
+          "tier": "保底",
+          "fit": 0.62
+        },
+        {
+          "school": "电子科技大学",
+          "code": "085404",
+          "score26": 355,
+          "tier": "稳妥",
+          "fit": 0.61
+        }
+      ],
+      "checks": {
+        "有预估分区间": true,
+        "有Top3推荐": true,
+        "无概率字段": true,
+        "有有效分档推荐": true,
+        "硬约束命中": true
+      },
+      "passed": true
+    },
+    {
+      "id": 22,
+      "input": "中山大学，软件工程，求稳，340分",
+      "engine": "local_fallback",
+      "preferences": {
+        "cities": [],
+        "levels": [],
+        "codes": [
+          "085405"
+        ],
+        "keywords": [],
+        "risk": "保守",
+        "goal": "safe",
+        "study_mode": "",
+        "degree_type": "",
+        "math": "",
+        "score_hint": 340
+      },
+      "estimate": {
+        "p10": 308,
+        "p50": 335,
+        "p90": 363,
+        "anchored_on_mock": true,
+        "model": "quantile-linear-v2",
+        "note": "备考区间参考，基于公开分布校准与合成画像训练，非真实个人成绩预测。"
+      },
+      "top3": [
+        {
+          "school": "西北工业大学",
+          "code": "085405",
+          "score26": 310,
+          "tier": "保底",
+          "fit": 0.53
+        },
+        {
+          "school": "华东师范大学",
+          "code": "085405",
+          "score26": 318,
+          "tier": "保底",
+          "fit": 0.52
+        },
+        {
+          "school": "电子科技大学",
+          "code": "085405",
+          "score26": 315,
+          "tier": "保底",
+          "fit": 0.52
+        }
+      ],
+      "checks": {
+        "有预估分区间": true,
+        "有Top3推荐": true,
+        "无概率字段": true,
+        "有有效分档推荐": true,
+        "硬约束命中": true
+      },
+      "passed": true
+    },
+    {
+      "id": 23,
+      "input": "北京航空航天大学，电子信息，数一，380分",
+      "engine": "local_fallback",
+      "preferences": {
+        "cities": [
+          "北京"
+        ],
+        "levels": [],
+        "codes": [
+          "085400"
+        ],
+        "keywords": [],
+        "risk": "",
+        "goal": "",
+        "study_mode": "",
+        "degree_type": "",
+        "math": "数一",
+        "score_hint": 380
+      },
+      "estimate": {
+        "p10": 342,
+        "p50": 369,
+        "p90": 397,
+        "anchored_on_mock": true,
+        "model": "quantile-linear-v2",
+        "note": "备考区间参考，基于公开分布校准与合成画像训练，非真实个人成绩预测。"
+      },
+      "top3": [
+        {
+          "school": "北京大学",
+          "code": "085400",
+          "score26": 378,
+          "tier": "冲刺",
+          "fit": 0.8
+        },
+        {
+          "school": "北京大学",
+          "code": "085400",
+          "score26": 378,
+          "tier": "冲刺",
+          "fit": 0.8
+        },
+        {
+          "school": "清华大学",
+          "code": "085400",
+          "score26": 369,
+          "tier": "稳妥",
+          "fit": 0.8
+        }
+      ],
+      "checks": {
+        "有预估分区间": true,
+        "有Top3推荐": true,
+        "无概率字段": true,
+        "有有效分档推荐": true,
+        "硬约束命中": true
+      },
+      "passed": true
+    },
+    {
+      "id": 24,
+      "input": "南京航空航天大学，控制工程，211，335分",
+      "engine": "local_fallback",
+      "preferences": {
+        "cities": [
+          "南京"
+        ],
+        "levels": [
+          "211"
+        ],
+        "codes": [
+          "085406"
+        ],
+        "keywords": [],
+        "risk": "",
+        "goal": "",
+        "study_mode": "",
+        "degree_type": "",
+        "math": "",
+        "score_hint": 335
+      },
+      "estimate": {
+        "p10": 304,
+        "p50": 331,
+        "p90": 358,
+        "anchored_on_mock": true,
+        "model": "quantile-linear-v2",
+        "note": "备考区间参考，基于公开分布校准与合成画像训练，非真实个人成绩预测。"
+      },
+      "top3": [
+        {
+          "school": "南京航空航天大学",
+          "code": "085406",
+          "score26": 360,
+          "tier": "冲刺",
+          "fit": 0.81
+        },
+        {
+          "school": "南京理工大学",
+          "code": "085406",
+          "score26": 360,
+          "tier": "冲刺",
+          "fit": 0.8
+        },
+        {
+          "school": "华北电力大学(北京)",
+          "code": "085406",
+          "score26": 338,
+          "tier": "冲刺",
+          "fit": 0.69
+        }
+      ],
+      "checks": {
+        "有预估分区间": true,
+        "有Top3推荐": true,
+        "无概率字段": true,
+        "有有效分档推荐": true,
+        "硬约束命中": true
+      },
+      "passed": true
+    },
+    {
+      "id": 25,
+      "input": "同济大学，人工智能，冲刺，370分",
+      "engine": "local_fallback",
+      "preferences": {
+        "cities": [],
+        "levels": [],
+        "codes": [
+          "085410"
+        ],
+        "keywords": [],
+        "risk": "进取",
+        "goal": "",
+        "study_mode": "",
+        "degree_type": "",
+        "math": "",
+        "score_hint": 370
+      },
+      "estimate": {
+        "p10": 334,
+        "p50": 361,
+        "p90": 388,
+        "anchored_on_mock": true,
+        "model": "quantile-linear-v2",
+        "note": "备考区间参考，基于公开分布校准与合成画像训练，非真实个人成绩预测。"
+      },
+      "top3": [
+        {
+          "school": "南京航空航天大学",
+          "code": "085410",
+          "score26": 361,
+          "tier": "稳妥",
+          "fit": 0.53
+        },
+        {
+          "school": "大连海事大学",
+          "code": "085410",
+          "score26": 358,
+          "tier": "稳妥",
+          "fit": 0.53
+        },
+        {
+          "school": "中国石油大学(北京)",
+          "code": "085410",
+          "score26": 356,
+          "tier": "稳妥",
+          "fit": 0.52
+        }
+      ],
+      "checks": {
+        "有预估分区间": true,
+        "有Top3推荐": true,
+        "无概率字段": true,
+        "有有效分档推荐": true,
+        "硬约束命中": true
+      },
+      "passed": true
+    },
+    {
+      "id": 26,
+      "input": "大连理工大学，085404，数一，350分",
+      "engine": "local_fallback",
+      "preferences": {
+        "cities": [
+          "大连"
+        ],
+        "levels": [],
+        "codes": [
+          "085404"
+        ],
+        "keywords": [],
+        "risk": "",
+        "goal": "",
+        "study_mode": "",
+        "degree_type": "",
+        "math": "数一",
+        "score_hint": 350
+      },
+      "estimate": {
+        "p10": 317,
+        "p50": 344,
+        "p90": 371,
+        "anchored_on_mock": true,
+        "model": "quantile-linear-v2",
+        "note": "备考区间参考，基于公开分布校准与合成画像训练，非真实个人成绩预测。"
+      },
+      "top3": [
+        {
+          "school": "大连理工大学",
+          "code": "085404",
+          "score26": 300,
+          "tier": "保底",
+          "fit": 0.68
+        },
+        {
+          "school": "北京邮电大学",
+          "code": "085404",
+          "score26": 345,
+          "tier": "稳妥",
+          "fit": 0.61
+        },
+        {
+          "school": "东南大学",
+          "code": "085404",
+          "score26": 344,
+          "tier": "稳妥",
+          "fit": 0.61
+        }
+      ],
+      "checks": {
+        "有预估分区间": true,
+        "有Top3推荐": true,
+        "无概率字段": true,
+        "有有效分档推荐": true,
+        "硬约束命中": true
+      },
+      "passed": true
+    },
+    {
+      "id": 27,
+      "input": "厦门大学，电子信息，985，360分",
+      "engine": "local_fallback",
+      "preferences": {
+        "cities": [
+          "厦门"
+        ],
+        "levels": [
+          "985"
+        ],
+        "codes": [
+          "085400"
+        ],
+        "keywords": [],
+        "risk": "",
+        "goal": "",
+        "study_mode": "",
+        "degree_type": "",
+        "math": "",
+        "score_hint": 360
+      },
+      "estimate": {
+        "p10": 325,
+        "p50": 352,
+        "p90": 380,
+        "anchored_on_mock": true,
+        "model": "quantile-linear-v2",
+        "note": "备考区间参考，基于公开分布校准与合成画像训练，非真实个人成绩预测。"
+      },
+      "top3": [
+        {
+          "school": "上海交通大学",
+          "code": "085400",
+          "score26": 350,
+          "tier": "稳妥",
+          "fit": 0.7
+        },
+        {
+          "school": "上海交通大学",
+          "code": "085400",
+          "score26": 350,
+          "tier": "稳妥",
+          "fit": 0.7
+        },
+        {
+          "school": "东南大学",
+          "code": "085400",
+          "score26": 343,
+          "tier": "稳妥",
+          "fit": 0.7
+        }
+      ],
+      "checks": {
+        "有预估分区间": true,
+        "有Top3推荐": true,
+        "无概率字段": true,
+        "有有效分档推荐": true,
+        "硬约束命中": true
+      },
+      "passed": true
+    },
+    {
+      "id": 28,
+      "input": "山东大学，计算机技术，数二，330分",
+      "engine": "local_fallback",
+      "preferences": {
+        "cities": [
+          "山东"
+        ],
+        "levels": [],
+        "codes": [
+          "085404"
+        ],
+        "keywords": [],
+        "risk": "",
+        "goal": "",
+        "study_mode": "",
+        "degree_type": "",
+        "math": "数二",
+        "score_hint": 330
+      },
+      "estimate": {
+        "p10": 300,
+        "p50": 327,
+        "p90": 354,
+        "anchored_on_mock": true,
+        "model": "quantile-linear-v2",
+        "note": "备考区间参考，基于公开分布校准与合成画像训练，非真实个人成绩预测。"
+      },
+      "top3": [
+        {
+          "school": "中国海洋大学",
+          "code": "085404",
+          "score26": 333,
+          "tier": "冲刺",
+          "fit": 0.79
+        },
+        {
+          "school": "中国海洋大学",
+          "code": "085404",
+          "score26": 328,
+          "tier": "稳妥",
+          "fit": 0.79
+        },
+        {
+          "school": "中国海洋大学",
+          "code": "085404",
+          "score26": 303,
+          "tier": "保底",
+          "fit": 0.74
+        }
+      ],
+      "checks": {
+        "有预估分区间": true,
+        "有Top3推荐": true,
+        "无概率字段": true,
+        "有有效分档推荐": true,
+        "硬约束命中": true
+      },
+      "passed": true
+    },
+    {
+      "id": 29,
+      "input": "深圳大学，软件工程，优先就业，325分",
+      "engine": "local_fallback",
+      "preferences": {
+        "cities": [
+          "深圳"
+        ],
+        "levels": [],
+        "codes": [
+          "085405"
+        ],
+        "keywords": [],
+        "risk": "",
+        "goal": "employment",
+        "study_mode": "",
+        "degree_type": "",
+        "math": "",
+        "score_hint": 325
+      },
+      "estimate": {
+        "p10": 296,
+        "p50": 323,
+        "p90": 350,
+        "anchored_on_mock": true,
+        "model": "quantile-linear-v2",
+        "note": "备考区间参考，基于公开分布校准与合成画像训练，非真实个人成绩预测。"
+      },
+      "top3": [
+        {
+          "school": "电子科技大学",
+          "code": "085405",
+          "score26": 315,
+          "tier": "稳妥",
+          "fit": 0.7
+        },
+        {
+          "school": "华南师范大学",
+          "code": "085405",
+          "score26": 326,
+          "tier": "稳妥",
+          "fit": 0.52
+        },
+        {
+          "school": "东北林业大学",
+          "code": "085405",
+          "score26": 322,
+          "tier": "稳妥",
+          "fit": 0.52
+        }
+      ],
+      "checks": {
+        "有预估分区间": true,
+        "有Top3推荐": true,
+        "无概率字段": true,
+        "有有效分档推荐": true,
+        "硬约束命中": true
+      },
+      "passed": true
+    },
+    {
+      "id": 30,
+      "input": "中国海洋大学，085404，求稳，310分",
+      "engine": "local_fallback",
+      "preferences": {
+        "cities": [],
+        "levels": [],
+        "codes": [
+          "085404"
+        ],
+        "keywords": [],
+        "risk": "保守",
+        "goal": "safe",
+        "study_mode": "",
+        "degree_type": "",
+        "math": "",
+        "score_hint": 310
+      },
+      "estimate": {
+        "p10": 283,
+        "p50": 310,
+        "p90": 337,
+        "anchored_on_mock": true,
+        "model": "quantile-linear-v2",
+        "note": "备考区间参考，基于公开分布校准与合成画像训练，非真实个人成绩预测。"
+      },
+      "top3": [
+        {
+          "school": "宁夏大学",
+          "code": "085404",
+          "score26": 290,
+          "tier": "保底",
+          "fit": 0.51
+        },
+        {
+          "school": "东北师范大学",
+          "code": "085404",
+          "score26": 288,
+          "tier": "保底",
+          "fit": 0.51
+        },
+        {
+          "school": "华中师范大学",
+          "code": "085404",
+          "score26": 285,
+          "tier": "保底",
+          "fit": 0.51
+        }
+      ],
+      "checks": {
+        "有预估分区间": true,
+        "有Top3推荐": true,
+        "无概率字段": true,
+        "有有效分档推荐": true,
+        "硬约束命中": true
+      },
+      "passed": true
+    }
+  ]
+}

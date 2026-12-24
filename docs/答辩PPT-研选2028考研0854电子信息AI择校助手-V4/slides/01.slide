@@ -1,0 +1,44 @@
+<Slide style={{ width: '1280px', height: '720px', background: '#FFFFFF', fontFamily: 'Microsoft YaHei', eaFontFamily: 'Microsoft YaHei', padding: '0px' }}>
+  <Box style={{ position: 'absolute', top: 0, left: 0, width: 1280, height: 76, background: '#1E4FA8' }} />
+  <Box style={{ position: 'absolute', top: 76, left: 0, width: 760, height: 8, background: '#2B7A78' }} />
+  <Box style={{ position: 'absolute', top: 76, left: 760, width: 520, height: 8, background: '#6B4FA8' }} />
+  <Box style={{ position: 'absolute', top: 124, left: 72, width: 1136, height: 470, flexDirection: 'column', justifyContent: 'space-between' }}>
+    <Box style={{ flexDirection: 'column', gap: 20 }}>
+      <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 14 }}>
+        <Box style={{ padding: '8px 18px', background: '#E8EFF8', borderRadius: 6 }}>
+          <Text style={{ fontSize: 18, fontWeight: 'bold', color: '#1E4FA8' }}>深度学习创新实践报告</Text>
+        </Box>
+        <Box style={{ padding: '8px 18px', background: '#E7F4F1', borderRadius: 6 }}>
+          <Text style={{ fontSize: 18, fontWeight: 'bold', color: '#2B7A78' }}>方向二 · AI 工具作品</Text>
+        </Box>
+        <Box style={{ padding: '8px 18px', background: '#F1ECF9', borderRadius: 6 }}>
+          <Text style={{ fontSize: 18, fontWeight: 'bold', color: '#6B4FA8' }}>开源小模型微调</Text>
+        </Box>
+      </Box>
+      <Text style={{ fontSize: 56, fontWeight: 'bold', color: '#0E3F8C', lineHeight: 1.2 }}>
+        研选 · 2028 考研 0854 电子信息 AI 择校助手
+      </Text>
+      <Text style={{ fontSize: 20, color: '#4A5568', lineHeight: 1.45 }}>
+        AI-Driven School Selection Assistant for 0854 Electronic Information Postgraduate Entrance Examination
+      </Text>
+      <Box style={{ width: 1136, height: 1, background: '#D6DCE5' }} />
+      <Text style={{ fontSize: 24, color: '#1A2230', lineHeight: 1.55 }}>
+        云端解析口语需求，本地模型完成估分与择校排序，给出冲 / 稳 / 保建议与复习计划
+      </Text>
+    </Box>
+    <Box style={{ flexDirection: 'row', gap: 20, alignItems: 'stretch' }}>
+      <Box style={{ flex: 1, padding: '20px 24px', background: '#E8EFF8', border: '1px solid #C5D8F0', borderRadius: 8, gap: 8 }}>
+        <Text style={{ fontSize: 16, color: '#4A5568' }}>学院 / 专业</Text>
+        <Text style={{ fontSize: 22, fontWeight: 'bold', color: '#1E4FA8' }}>电子信息学院 · 电子信息工程</Text>
+      </Box>
+      <Box style={{ flex: 1, padding: '20px 24px', background: '#E7F4F1', border: '1px solid #BFE3DD', borderRadius: 8, gap: 8 }}>
+        <Text style={{ fontSize: 16, color: '#4A5568' }}>学生 / 学号</Text>
+        <Text style={{ fontSize: 22, fontWeight: 'bold', color: '#2B7A78' }}>刘佰强 · 24060119</Text>
+      </Box>
+      <Box style={{ flex: 1, padding: '20px 24px', background: '#F1ECF9', border: '1px solid #D8CBEF', borderRadius: 8, gap: 8 }}>
+        <Text style={{ fontSize: 16, color: '#4A5568' }}>指导教师 / 完成时间</Text>
+        <Text style={{ fontSize: 22, fontWeight: 'bold', color: '#6B4FA8' }}>史剑光 · 2026.12</Text>
+      </Box>
+    </Box>
+  </Box>
+</Slide>
