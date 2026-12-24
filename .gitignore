@@ -29,6 +29,11 @@ secrets.*
 **/.slidep/
 ~$*
 
+# 答辩与本地备忘（仅本地保留，不进仓库）
+/docs/
+/待确认事项.md
+/答辩材料对照.md
+
 # IDE
 .vscode/
 .idea/
