@@ -218,13 +218,18 @@ function renderCompare() {
     ["2026 参考分", r => r.score26 != null ? esc(r.score26) + " 分" : "—"],
     ["2025 参考分", r => r.score25 != null ? esc(r.score25) + " 分" : "—"],
     ["分数变化", delta],
-    ["招生计划", r => r.plan26 != null ? esc(r.plan26) + " 人" : "—"],
-    ["数学科目", r => esc(r.math || "—")],
+    ["招生计划", r => (r.plan26 != null && r.plan26 !== "") ? esc(r.plan26) + " 人" : "—"],
+    ["数学科目", r => { const m = (r.exams && r.exams["数学"]) || r.math || ""; return esc(m && m !== "未知" ? m : "—"); }],
+    ["考试科目", r => {
+      const e = r.exams || {};
+      return esc([e["政治"], e["英语"], e["数学"], r.major_exam || e["专业课"]].filter(Boolean).join(" / ") || "—");
+    }],
+    ["学院", r => esc(r.college || "—")],
     ["专业代码 / 方向", r => esc([r.code, r.direction || r.dirName].filter(Boolean).join(" ") || "—")],
     ["官网", r => safeUrl(r.url) ? `<a href="${esc(safeUrl(r.url))}" target="_blank" rel="noopener noreferrer">查看 ↗</a>` : "—"],
     ["操作", r => `<button class="btn mini" data-remove="${esc(compareStore.keyOf(r))}">移除</button>`],
   ];
-  $("#compare-table-wrap").innerHTML = `<table class="compare-table"><thead><tr><th>对比项</th>${list.map(r => `<th class="school-cell">${esc(r.school || "")}<div style="font-weight:400;font-size:11px;color:var(--muted);margin-top:2px">${esc([r.code, r.direction || r.dirName].filter(Boolean).join(" ") || "—")}</div></th>`).join("")}</tr></thead><tbody>` +
+  $("#compare-table-wrap").innerHTML = `<table class="compare-table"><thead><tr><th>对比项</th>${list.map(r => `<th class="school-cell">${esc(r.school || "")}<div style="font-weight:400;font-size:11px;color:var(--muted);margin-top:2px">${esc([r.college, r.code, r.direction || r.dirName].filter(Boolean).join(" · ") || "—")}</div></th>`).join("")}</tr></thead><tbody>` +
     rows.map(([label, fn]) => `<tr><th>${label}</th>${list.map(r => `<td>${fn(r)}</td>`).join("")}</tr>`).join("") + "</tbody></table>";
   $("#compare-table-wrap").querySelectorAll("[data-remove]").forEach(b => {
     b.addEventListener("click", () => { compareStore.remove(b.dataset.remove); renderCompare(); });
@@ -249,7 +254,7 @@ function filteredCatalog() {
   const sort = $("#sort-filter").value;
   return allSchools().filter(r => {
     if (q) {
-      const blob = [r.school, r.college, r.code, r.direction, r.dirName, r.note].filter(Boolean).join(" ").toLowerCase();
+      const blob = [r.school, r.college, r.code, r.direction, r.dirName, r.note, r.major_exam, r.exams && Object.values(r.exams).join(" ")].filter(Boolean).join(" ").toLowerCase();
       if (!blob.includes(q)) return false;
     }
     if (province && r.province !== province && r.city !== province) return false;
@@ -280,8 +285,9 @@ function renderCatalog() {
       <div class="top"><div><div class="name">${name}</div><div class="meta">${esc([r.level, r.province, r.city, r.college].filter(Boolean).join(" · "))}</div></div>
         <div class="score">${r.score26 != null ? esc(r.score26) + " 分" : "—"}</div></div>
       <div class="facts"><span>${esc([r.code, r.direction || r.dirName].filter(Boolean).join(" ") || "专业方向未标注")}</span>
-        ${r.math ? `<span>数学 ${esc(r.math)}</span>` : ""}
-        ${r.plan26 != null ? `<span>计划 ${esc(r.plan26)} 人</span>` : ""}
+        ${(() => { const m = (r.exams && r.exams["数学"]) || r.math || ""; return m && m !== "未知" ? `<span>数学 ${esc(m)}</span>` : ""; })()}
+        ${r.major_exam ? `<span>专业课 ${esc(r.major_exam)}</span>` : ""}
+        ${r.plan26 != null && r.plan26 !== "" ? `<span>计划 ${esc(r.plan26)} 人</span>` : ""}
         ${deltaHtml}</div>
       <div class="foot"><span class="sub" style="margin:0;font-size:11px">${esc(r.source || "公开整理参考分")}</span><span class="cmp-slot"></span></div>
     </div>`;
@@ -376,6 +382,26 @@ function renderEstimate(interval) {
     <div class="lbl" style="margin-left:auto">p10 ${interval && interval.p10 ? interval.p10 : "—"} · p90 ${interval && interval.p90 ? interval.p90 : "—"}</div>`;
 }
 const TIER_META = { "冲刺": { cls: "reach", desc: "需再提分" }, "稳妥": { cls: "match", desc: "分数接近" }, "保底": { cls: "safe", desc: "相对有余" }, "参考": { cls: "match", desc: "按偏好匹配" } };
+function collegeSpread(school, code) {
+  if (!school || !code) return null;
+  const rows = allSchools().filter(r => r.school === school && String(r.code) === String(code) && r.score26 != null);
+  const colleges = new Set(rows.map(r => r.college).filter(Boolean));
+  if (colleges.size < 2) return null;
+  const scores = rows.map(r => r.score26);
+  const min = Math.min(...scores), max = Math.max(...scores);
+  if (max - min < 15) return null;
+  return { rows: rows.slice().sort((a, b) => b.score26 - a.score26), min, max, count: colleges.size };
+}
+function examLine(c) {
+  const e = c.exams || {};
+  const rawMath = e["数学"] || c.math || "";
+  const math = rawMath === "未知" ? "" : rawMath;
+  const major = c.major_exam || e["专业课"] || "";
+  if (math && major) return `数学 ${math} · 专业课 ${major}`;
+  if (math) return `数学 ${math} · 专业课未收录`;
+  if (major) return `专业课 ${major}`;
+  return "考试科目未收录";
+}
 function renderResult(data) {
   $("#result-panel").style.display = "block";
   const note = [];
@@ -389,9 +415,14 @@ function renderResult(data) {
     const cards = list.map((c, i) => {
       const url = safeUrl(c.url);
       const school = url ? `<a class="school" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(c.school || "")}</a>` : `<div class="school">${esc(c.school || "")}</div>`;
+      const spread = collegeSpread(c.school, c.code);
+      const spreadHtml = spread ? `<div class="spread-wrap"><button class="spread-toggle" type="button" data-school="${esc(c.school)}" data-code="${esc(c.code)}">同校 ${spread.count} 个学院 · 分数 ${spread.min}–${spread.max}</button><div class="spread-list" hidden>${spread.rows.map(r => `<div><span>${esc(r.college || "—")}${r.direction ? " · " + esc(r.direction) : ""}</span><b>${esc(r.score26)}</b></div>`).join("")}</div></div>` : "";
       return `<div class="card" style="animation-delay:${i * 0.04}s">
-        <div class="top"><div>${school}<div class="meta">${esc([c.level, c.province, c.city, c.code, c.code_name || c.direction].filter(Boolean).join(" · "))}</div></div>
+        <div class="top"><div>${school}<div class="meta">${esc([c.level, c.province, c.city, c.code, c.code_name].filter(Boolean).join(" · "))}</div></div>
           <div class="score">${c.score26 != null ? c.score26 + " 分" : "—"}</div></div>
+        <div class="college-line">${esc([c.college, c.direction].filter(Boolean).join(" · ") || "—")}</div>
+        <div class="exam-line">${esc(examLine(c))}</div>
+        ${spreadHtml}
         <div class="why">${(c.why || []).map(w => `<span>${esc(w)}</span>`).join("")}</div>
         <div class="card-foot" data-cmp="${i}"></div>
       </div>`;
@@ -404,6 +435,16 @@ function renderResult(data) {
     const list = (data.buckets && data.buckets[name]) || [];
     const slots = col.querySelectorAll("[data-cmp]");
     slots.forEach((slot, i) => { if (list[i]) slot.appendChild(compareButton(list[i])); });
+  });
+  document.querySelectorAll("#tiers .spread-toggle").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const box = btn.nextElementSibling;
+      if (!box) return;
+      const open = box.hidden;
+      if (!btn.dataset.label) btn.dataset.label = btn.textContent;
+      box.hidden = !open;
+      btn.textContent = open ? "收起各学院分数" : btn.dataset.label;
+    });
   });
 }
 function renderAiAdvice(data) {
@@ -487,10 +528,10 @@ async function runDecision(e) {
     state.interval = est; renderEstimate(est);
     const data = await api("/api/decision", { preferences: prefs, score_interval: est, profile, top_n: 12 });
     const reasonMap = {};
-    (data.ranked || []).forEach(r => { reasonMap[r.card.school + "|" + r.card.code + "|" + r.card.score26] = r.reasons; });
+    (data.ranked || []).forEach(r => { reasonMap[r.card.school + "|" + r.card.code + "|" + (r.card.college || "") + "|" + r.card.score26] = r.reasons; });
     Object.keys(data.buckets || {}).forEach(tier => {
       data.buckets[tier].forEach(card => {
-        card.why = reasonMap[card.school + "|" + card.code + "|" + card.score26] ||
+        card.why = reasonMap[card.school + "|" + card.code + "|" + (card.college || "") + "|" + card.score26] ||
           (card.score26 != null ? ["2026 参考分 " + card.score26 + " 分"] : ["按偏好匹配"]);
       });
     });

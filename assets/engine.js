@@ -436,7 +436,8 @@
       direction: row.direction || row.dirName,
       level: row.level, province: row.province, city: row.city,
       score26: row.score26, score25: row.score25, plan26: row.plan26,
-      math: row.math, tier: row.tier, source: row.source, url: row.url,
+      math: row.math, exams: row.exams, major_exam: row.major_exam, mathNote: row.mathNote,
+      tier: row.tier, source: row.source, url: row.url,
     };
   }
 
