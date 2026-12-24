@@ -27,6 +27,7 @@ secrets.*
 # 生成过程缓存与命令日志
 **/.cache/
 **/.slidep/
+~$*
 
 # IDE
 .vscode/
