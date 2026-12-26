@@ -410,8 +410,8 @@
 
   function tier(row, interval) {
     const s = num(row.score26, null), p50 = num((interval || {}).p50, null);
-    if (s === null || !p50) return ["参考", "缺少个人预估分，仅按偏好匹配排序"];
-    if (isThresholdLine(row)) return ["参考", `${pyRound(s)} 分为复试基本要求/国家线口径，不用于冲稳保分档`];
+    if (s === null || !p50) return ["参考", "缺少分数依据，仅供了解"];
+    if (isThresholdLine(row)) return ["参考", `${pyRound(s)} 分仅为复试门槛，仅供了解`];
     const margin = p50 - s;
     if (margin < -3) return ["冲刺", `预估分 ${pyRound(p50)} 低于该校参考分 ${pyRound(s)} 约 ${pyRound(s - p50)} 分`];
     if (margin <= 15) return ["稳妥", `预估分 ${pyRound(p50)} 与该校参考分 ${pyRound(s)} 接近（差 ${margin >= 0 ? "+" : ""}${pyRound(margin)} 分）`];

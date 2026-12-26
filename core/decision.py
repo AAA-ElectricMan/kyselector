@@ -196,9 +196,9 @@ def _tier(row, interval):
     score26 = _num(row.get("score26"))
     p50 = _num((interval or {}).get("p50"))
     if score26 is None or not p50:
-        return "参考", "缺少个人预估分，仅按偏好匹配排序"
+        return "参考", "缺少分数依据，仅供了解"
     if is_threshold_line(row):
-        return "参考", f"{int(score26)} 分为复试基本要求/国家线口径，不用于冲稳保分档"
+        return "参考", f"{int(score26)} 分仅为复试门槛，仅供了解"
     margin = p50 - score26
     if margin < -3:
         return "冲刺", f"预估分 {int(p50)} 低于该校参考分 {int(score26)} 约 {int(score26 - p50)} 分"
